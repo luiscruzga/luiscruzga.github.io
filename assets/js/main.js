@@ -55,7 +55,7 @@ const params = new URLSearchParams(location.search);
 lang = params.get('lang') || localStorage.getItem('lang') || (navigator.language || 'es').slice(0, 2);
 if (!['es', 'en'].includes(lang)) lang = 'es';
 const savedTheme = localStorage.getItem('theme');
-document.documentElement.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+document.documentElement.dataset.theme = savedTheme || 'light';
 
 /* ---------- Loader ---------- */
 const loaderLines = [
@@ -131,7 +131,7 @@ function render() {
 
   // hero
   const [first, ...rest] = M.shortName.split(' ');
-  $('#heroName').innerHTML = `<span class="line"><span>${esc(first)}</span></span><span class="line"><span class="grad">${esc(rest.join(' '))}.</span></span>`;
+  $('#heroName').innerHTML = `<span class="line"><span>${esc(first)}</span></span><span class="line"><span class="grad">${esc(rest.join(' '))}.<svg class="scribble" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 60 6, 110 26, 170 14 S 260 8, 296 16"/></svg></span></span>`;
   $('#tagline').textContent = D.tagline;
   $('#availability').textContent = D.availability;
   const L = lang.toUpperCase();
@@ -230,7 +230,7 @@ function render() {
   }).join('');
   $('#moreProjects').textContent = D.ui.showMore;
   $('#projects').classList.remove('expanded');
-  $('#ghChart').src = `https://ghchart.rshah.org/6366f1/${M.githubUser}`;
+  $('#ghChart').src = `https://ghchart.rshah.org/c4502a/${M.githubUser}`;
 
   // contact & footer
   $('#mailText').textContent = M.email;
@@ -566,7 +566,7 @@ function secret() { launchKonami({ DATA, D, lang, years: careerYears(), toast })
 function confetti() {
   const c = $('#confetti'), ctx = c.getContext('2d');
   c.width = innerWidth; c.height = innerHeight;
-  const colors = ['#6366f1', '#22d3ee', '#a855f7', '#34d399', '#fbbf24'];
+  const colors = ['#c4502a', '#2f5d4f', '#d9a33a', '#1d1a16', '#e8c9a8'];
   const parts = Array.from({ length: 180 }, () => ({ x: innerWidth / 2, y: innerHeight * 0.6, vx: (Math.random() - 0.5) * 16, vy: -Math.random() * 18 - 6, s: Math.random() * 6 + 4, r: Math.random() * 6, c: colors[(Math.random() * colors.length) | 0] }));
   let f = 0;
   const loop = () => {
@@ -575,40 +575,6 @@ function confetti() {
     if (++f < 200) requestAnimationFrame(loop); else ctx.clearRect(0, 0, c.width, c.height);
   };
   loop();
-}
-
-/* ---------- Particle network background ---------- */
-function particles() {
-  const c = $('#bg'), ctx = c.getContext('2d');
-  let w, h, pts, mouse = { x: -999, y: -999 };
-  const resize = () => {
-    w = c.width = innerWidth * devicePixelRatio; h = c.height = innerHeight * devicePixelRatio;
-    const n = Math.min(90, Math.floor((innerWidth * innerHeight) / 16000));
-    pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35 }));
-  };
-  resize(); addEventListener('resize', resize);
-  addEventListener('pointermove', (e) => { mouse.x = e.clientX * devicePixelRatio; mouse.y = e.clientY * devicePixelRatio; });
-  const link = 140 * devicePixelRatio;
-  const draw = () => {
-    ctx.clearRect(0, 0, w, h);
-    const light = document.documentElement.dataset.theme === 'light';
-    const rgb = light ? '79,70,229' : '129,140,248';
-    for (const p of pts) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > w) p.vx *= -1;
-      if (p.y < 0 || p.y > h) p.vy *= -1;
-      const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-      if (dm < 160 * devicePixelRatio) { p.x += (p.x - mouse.x) * 0.008; p.y += (p.y - mouse.y) * 0.008; }
-      ctx.fillStyle = `rgba(${rgb},.7)`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 1.6 * devicePixelRatio, 0, 7); ctx.fill();
-    }
-    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < link) { ctx.strokeStyle = `rgba(${rgb},${(1 - d / link) * 0.22})`; ctx.lineWidth = devicePixelRatio; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-    }
-    if (!document.hidden) requestAnimationFrame(draw); else setTimeout(() => requestAnimationFrame(draw), 500);
-  };
-  if (!reduced) draw();
 }
 
 /* ---------- Global (one-time) bindings ---------- */
@@ -677,8 +643,6 @@ function bindGlobal() {
 
   // cursor glow + magnetic buttons
   if (matchMedia('(hover: hover)').matches && !reduced) {
-    const glow = $('#cursorGlow');
-    addEventListener('pointermove', (e) => { glow.style.left = `${e.clientX}px`; glow.style.top = `${e.clientY}px`; });
     document.addEventListener('pointermove', (e) => {
       const b = e.target.closest?.('.magnetic');
       $$('.magnetic').forEach((m) => { if (m !== b) m.style.transform = ''; });
@@ -710,9 +674,8 @@ runLoader(dataPromise);
 dataPromise.then(() => {
   render();
   bindGlobal();
-  particles();
-  console.log('%c👋 Hola reclutador/a curioso/a!', 'font-size:18px;font-weight:800;color:#6366f1');
-  console.log('%cPresiona ` para abrir la terminal o ⌘K para buscar. Escríbeme: ' + DATA.meta.email, 'color:#22d3ee');
+  console.log('%c👋 Hola reclutador/a curioso/a!', 'font-size:18px;font-weight:800;color:#c4502a');
+  console.log('%cPresiona ` para abrir la terminal o ⌘K para buscar. Escríbeme: ' + DATA.meta.email, 'color:#2f5d4f');
 }).catch((e) => {
   console.error(e);
   $('#loader')?.classList.add('done');

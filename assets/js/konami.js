@@ -43,14 +43,14 @@ function starfield(canvas) {
   const resize = () => { w = canvas.width = innerWidth * devicePixelRatio; h = canvas.height = innerHeight * devicePixelRatio; };
   resize(); addEventListener('resize', resize);
   const draw = () => {
-    ctx.fillStyle = 'rgba(3,4,12,0.32)'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(14,10,6,0.32)'; ctx.fillRect(0, 0, w, h);
     for (const s of stars) {
       const pz = s.z; s.z -= 0.006 * speed;
       if (s.z <= 0.01) { s.x = (Math.random() - 0.5) * 2; s.y = (Math.random() - 0.5) * 2; s.z = 1; continue; }
       const sx = (s.x / s.z) * w * 0.5 + w / 2, sy = (s.y / s.z) * h * 0.5 + h / 2;
       const px = (s.x / pz) * w * 0.5 + w / 2, py = (s.y / pz) * h * 0.5 + h / 2;
-      const hue = 220 + (1 - s.z) * 90;
-      ctx.strokeStyle = `hsla(${hue},90%,${60 + (1 - s.z) * 30}%,${1 - s.z})`;
+      const hue = 18 + (1 - s.z) * 28;
+      ctx.strokeStyle = `hsla(${hue},95%,${55 + (1 - s.z) * 30}%,${1 - s.z})`;
       ctx.lineWidth = (1 - s.z) * 3 * devicePixelRatio;
       ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(sx, sy); ctx.stroke();
     }
@@ -64,7 +64,7 @@ function starfield(canvas) {
 function pixelBurst(canvas) {
   const ctx = canvas.getContext('2d');
   canvas.width = innerWidth; canvas.height = innerHeight;
-  const colors = ['#6366f1', '#22d3ee', '#a855f7', '#34d399', '#fbbf24', '#f472b6'];
+  const colors = ['#ffb547', '#ff7a3d', '#9be37b', '#fff3dc', '#e5774f', '#d9a33a'];
   const parts = Array.from({ length: 220 }, () => {
     const a = Math.random() * Math.PI * 2, v = Math.random() * 14 + 4;
     return { x: innerWidth / 2, y: innerHeight / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, s: (Math.random() * 3 + 2) | 0, c: colors[(Math.random() * colors.length) | 0] };

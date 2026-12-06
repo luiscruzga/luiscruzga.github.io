@@ -34,7 +34,7 @@ python3 scripts/build_docx.py
 - Buscador global tipo command palette (**⌘K / Ctrl+K** o **/**), sin acentos, con resaltado y navegación por teclado
 - Terminal interactiva (tecla **`**): `help`, `whoami`, `experience`, `skills`, `contact`, `sudo hire-luis`…
 - ES / EN, tema claro / oscuro (con View Transitions), estado guardado
-- Fondo de red de partículas (agentes conectados), aurora, glow que sigue el cursor, spotlight y tilt 3D en tarjetas, botones magnéticos
+- Identidad editorial cálida: papel con grano, tinta, terracota y verde bosque; Fraunces + IBM Plex; foto polaroid, subrayado dibujado a mano, stickers y sombras sólidas
 - Timeline de experiencia con línea de progreso y tarjetas expandibles; chips clicables que buscan en el sitio
 - Pipeline animado del framework agéntico
 - Estrellas de GitHub en vivo y gráfico de contribuciones
