@@ -47,7 +47,7 @@ En `data/cv.json`: `meta.featuredProjects` define los proyectos que salen en PDF
 - Terminal interactiva (tecla **`**): `help`, `whoami`, `experience`, `skills`, `contact`, `sudo hire-luis`…
 - ES / EN, tema claro / oscuro (con View Transitions), estado guardado
 - Identidad editorial cálida: papel con grano, tinta, terracota y verde bosque; Fraunces + IBM Plex; foto polaroid, subrayado dibujado a mano, stickers y sombras sólidas
-- Fondo interactivo (`assets/js/background.js`): campo de trazos de tinta que fluye y se arremolina con el mouse, ondas al hacer clic, luz de lámpara y cursor-anillo; spotlight cálido en tarjetas
+- Fondo interactivo (`assets/js/background.js`): papel punteado quieto en reposo; bajo el mouse los puntos crecen, se tiñen y se apartan como una lupa de tinta con estela, onda al hacer clic, luz de lámpara y cursor-anillo; spotlight cálido en tarjetas
 - Timeline de experiencia con línea de progreso y tarjetas expandibles; chips clicables que buscan en el sitio
 - Pipeline animado del framework agéntico
 - Estrellas de GitHub en vivo
