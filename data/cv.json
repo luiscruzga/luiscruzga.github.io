@@ -1,0 +1,499 @@
+{
+  "meta": {
+    "name": "Luis Alberto Cruz García",
+    "shortName": "Luis Cruz",
+    "initials": "LC",
+    "email": "luis.cruzga@gmail.com",
+    "phone": "+56 9 6142 9861",
+    "location": "Villa Alemana, Valparaíso, Chile",
+    "github": "https://github.com/luiscruzga",
+    "githubUser": "luiscruzga",
+    "linkedin": "https://www.linkedin.com/in/luis-cruz-a9016870",
+    "linkedinLabel": "luis-cruz-a9016870",
+    "website": "https://luiscruzga.github.io",
+    "photo": "assets/img/luis.webp",
+    "careerStart": "2013-04-01"
+  },
+
+  "es": {
+    "title": "Engineering Team Lead · Senior Technical Lead",
+    "headline": "Engineering Team Lead | Senior Technical Lead | Java (Spring Boot) · TypeScript (Next.js, React, Angular, NestJS) | Cloud (GCP, AWS) | AI-First & Agentic Engineering | IATA CUSS / CUPPS",
+    "roles": ["Engineering Team Lead", "Senior Technical Lead", "AI-First & Agentic Engineer", "Arquitecto de Software", "Full Stack Developer"],
+    "tagline": "Lidero equipos que construyen software crítico con flujos 100% agénticos.",
+    "availability": "Abierto a nuevas oportunidades",
+
+    "summary": [
+      "Técnico Universitario en Informática (UTFSM) con más de 13 años de experiencia en desarrollo de software, liderazgo técnico y gestión de equipos para industrias críticas (aerolíneas y aeropuertos, telecomunicaciones, salud y previsión/finanzas). Trayectoria demostrada liderando equipos multidisciplinarios de hasta 13 personas y diseñando microservicios, APIs REST y micro-frontends con Java (8/11/17, Spring Boot), TypeScript/JavaScript (Next.js, React, Angular, Node.js/NestJS) y Python, sobre bases de datos SQL/NoSQL y entornos Cloud (GCP, AWS y OpenShift).",
+      "Especializado en transformación digital de sistemas legados, integración de dispositivos físicos aeroportuarios bajo estándares IATA (CUSS 1.x / 2.x y CUPPS) y prácticas de ingeniería moderna: arquitectura de microservicios, CI/CD, migración de datos (ETL), calidad de código y metodologías ágiles (Scrum Master certificado). Lidero equipos con un flujo AI-First e ingeniería agéntica —diseñé un framework agéntico propio que orquesta el ciclo completo de un proyecto conectado vía MCP con Jira, Confluence, Figma y repositorios, con Context Engineering (rules, skills y subagentes) y guardrails con validación humana— para maximizar velocidad de entrega, calidad y trazabilidad."
+    ],
+
+    "stats": [
+      { "value": 13, "suffix": "+", "label": "años de experiencia", "auto": "years" },
+      { "value": 13, "suffix": "", "label": "personas en equipos liderados" },
+      { "value": 6, "suffix": "", "label": "clientes enterprise" },
+      { "value": 100, "suffix": "%", "label": "flujo agéntico en mi equipo actual" }
+    ],
+
+    "skills": [
+      {
+        "id": "ai",
+        "icon": "sparkles",
+        "group": "AI Engineering y flujo agéntico",
+        "items": ["Claude Code", "GitHub Copilot", "Cursor", "Gemini CLI", "Context Engineering (CLAUDE.md / AGENTS.md, rules, skills, subagentes)", "Workflows multi-agente", "LangChain / LangGraph", "Servidores MCP y tool calling", "APIs de LLMs (Anthropic Claude, OpenAI, Gemini)", "RAG", "Evals y guardrails (JSON Schema / Zod)", "Human-in-the-loop", "Generación de HDU, casos de prueba y QA E2E con IA", "Chatbots (WhatsApp, Telegram)"]
+      },
+      {
+        "id": "iata",
+        "icon": "plane",
+        "group": "Aeropuertos e IATA",
+        "items": ["IATA CUSS 1.x (1.5)", "IATA CUSS 2.x (especificación)", "CUPPS", "Kioscos de autoatención (self check-in)", "Plataformas phygital", "Periféricos de aeropuerto (impresoras de boarding pass y bag tags, lectores de documentos y códigos de barras)"]
+      },
+      {
+        "id": "backend",
+        "icon": "server",
+        "group": "Backend y APIs",
+        "items": ["Java 8/11/17", "Spring Boot", "Node.js", "NestJS", "Express", "Koa", "Hono", "Python", "PHP (Laravel)", "PL/SQL", "Microservicios", "APIs REST (OpenAPI)"]
+      },
+      {
+        "id": "frontend",
+        "icon": "layout",
+        "group": "Frontend y mobile",
+        "items": ["TypeScript", "JavaScript (ES6+)", "Next.js 15", "React", "Angular 15 (micro-frontends)", "AngularJS", "React Native / Expo", "HTML5 / CSS3", "Hugo"]
+      },
+      {
+        "id": "cloud",
+        "icon": "cloud",
+        "group": "Cloud, DevOps y calidad",
+        "items": ["Google Cloud (GCP)", "AWS (EC2, Lambda)", "OpenShift", "Docker", "GitLab CI/CD", "GitHub Actions", "Vercel", "Jest", "JUnit", "Code review y estándares de código"]
+      },
+      {
+        "id": "data",
+        "icon": "database",
+        "group": "Datos",
+        "items": ["PostgreSQL", "Oracle (9i/10g)", "MongoDB", "MySQL", "Supabase", "Oracle Data Integrator (ODI)", "ETL y migración de datos legados", "Data warehouse", "Modelado y tuning SQL"]
+      },
+      {
+        "id": "lead",
+        "icon": "users",
+        "group": "Liderazgo y gestión",
+        "items": ["Liderazgo técnico", "Engineering management", "Scrum Master certificado", "Scrum / Kanban", "Discovery con usuarios", "Arquitectura de soluciones", "Gestión de stakeholders", "Mentoría de equipos"]
+      }
+    ],
+
+    "experience": [
+      {
+        "role": "Engineering Team Lead (ETL) · Senior Technical Lead",
+        "company": "NTT DATA",
+        "client": "LATAM Airlines",
+        "location": "Valparaíso, Chile",
+        "start": "2025-07",
+        "end": null,
+        "current": true,
+        "bullets": [
+          "Lidero como Engineering Team Lead la célula de desarrollo de LATAM Airlines bajo un modelo de trabajo 100% agéntico, coordinando equipos segregados por capas (frontend, backend e integración CUSS) desde la planificación hasta el despliegue.",
+          "Lidero la plataforma Phygital Airport Devices, responsable de la integración y gestión de los dispositivos físicos de aeropuerto bajo estándares IATA para su operación en entornos de uso común CUSS y CUPPS.",
+          "Lidero la renovación tecnológica de la aplicación de kiosco de autoatención (self check-in) implementando el estándar IATA CUSS 1.x (1.5), con dominio de la especificación y manuales de CUSS 2.x para la evolución de la plataforma.",
+          "Diseñé y construí un framework agéntico propio que gestiona el ciclo de vida completo de un proyecto, conectado vía MCP con Jira, Confluence, Figma y repositorios: genera historias de usuario y documentación técnica, crea y ejecuta casos de prueba de forma automática y construye frontend a partir de las HDU y diseños en Figma, con guardrails y validación human-in-the-loop."
+        ],
+        "stack": ["Java 17", "Spring Boot", "Next.js 15", "TypeScript", "GCP", "IATA CUSS 1.5 / 2.x", "CUPPS", "Claude Code", "MCP", "Jira", "Confluence", "Figma"]
+      },
+      {
+        "role": "Technical Lead",
+        "company": "NTT DATA",
+        "client": "AFP Habitat",
+        "location": "Valparaíso, Chile",
+        "start": "2024-09",
+        "end": "2025-07",
+        "bullets": [
+          "Lideré técnicamente el equipo de desarrollo en la transformación digital de los sistemas legados de AFP Habitat, comenzando por el sistema completo de pago de pensiones, con tolerancia cero a errores en el cálculo de liquidaciones.",
+          "Participé en todo el ciclo de vida del producto: discovery con usuarios, definición de historias de usuario, desarrollo, testing y salida a producción, proponiendo arquitectura y formas de trabajo al equipo y al cliente.",
+          "Aseguré el cumplimiento de estándares de desarrollo y calidad mediante code reviews en una arquitectura de microservicios Java 17 y micro-frontends Angular 15."
+        ],
+        "stack": ["Java 17", "Spring Boot", "Microservicios", "Angular 15", "Micro-frontends"]
+      },
+      {
+        "role": "Solutions Team Leader",
+        "company": "NTT DATA",
+        "client": "Clínica Las Condes · WOM",
+        "location": "Valparaíso, Chile",
+        "start": "2022-02",
+        "end": "2024-07",
+        "bullets": [
+          "Clínica Las Condes: lideré un equipo de hasta 12 personas (desarrollo y QA), participando en las decisiones de arquitectura junto a los arquitectos de software y en las reuniones con el cliente, bajo metodología ágil.",
+          "Guié técnicamente al equipo y aseguré la calidad del código y las buenas prácticas en aplicaciones React/Next.js y servicios Node.js/NestJS sobre PostgreSQL.",
+          "WOM: lideré equipos de hasta 6 personas en la creación y evolución de microservicios, participando del flujo completo de CI/CD sobre OpenShift y GitLab."
+        ],
+        "stack": ["React", "Next.js", "Node.js", "NestJS", "PostgreSQL", "Jest", "Java", "Spring Boot", "Koa", "Oracle PL/SQL", "JUnit", "Docker", "OpenShift", "GitLab CI"]
+      },
+      {
+        "role": "Application Development Specialist · Jefe de Área",
+        "company": "Accenture",
+        "client": "Telefónica (Movistar)",
+        "location": "Valparaíso, Chile",
+        "start": "2020-11",
+        "end": "2022-02",
+        "bullets": [
+          "Lideré equipos de hasta 13 personas en el ciclo completo de desarrollo y mantención del sitio público de Telefónica, con reportería de productividad y guía técnica al equipo.",
+          "Desarrollé el sistema de contratación de Disney+ y otros servicios con cobro en boleta, la renovación del sistema público de reclamos y la incorporación de captcha en formularios públicos.",
+          "Implementé GitLab y pipelines de CI/CD para el despliegue por ramas, y administré entornos de desarrollo en AWS (EC2, Lambda y controles de seguridad) además de sistemas productivos."
+        ],
+        "stack": ["PHP (Laravel)", "Hugo", "Node.js", "MySQL", "AWS", "GitLab CI/CD"]
+      },
+      {
+        "role": "Application Development Senior Analyst · Jefe de Proyectos",
+        "company": "Accenture",
+        "client": "VTR · Telefónica",
+        "location": "Valparaíso, Chile",
+        "start": "2016-02",
+        "end": "2020-11",
+        "bullets": [
+          "Lideré la migración de sistemas legados de VTR a nuevas plataformas Oracle, incluyendo extracción, transformación y carga de datos (ETL) con Oracle Data Integrator, shell scripting, Node.js y Java.",
+          "Automaticé procesos operativos al punto de eliminar el sistema de turnos del equipo, con monitoreo y seguimiento de procesos desde una aplicación móvil.",
+          "Diseñé modelos de base de datos y diagramas de flujo, optimicé el rendimiento de BD y aplicaciones y propuse nuevos proyectos y mejoras al cliente.",
+          "Lideré para Telefónica un equipo de hasta 13 personas (desarrollo, QA y UX/UI) en la mantención del sitio público con Kanban y prioridades diarias."
+        ],
+        "stack": ["Oracle", "PL/SQL", "Oracle Data Integrator", "Shell (Unix)", "Node.js", "Java"]
+      },
+      {
+        "role": "Desarrollador Full Stack · Associate → Analyst",
+        "company": "Accenture",
+        "client": "VTR",
+        "location": "Valparaíso, Chile",
+        "start": "2013-04",
+        "end": "2016-02",
+        "bullets": [
+          "Desarrollé nuevos módulos para sistemas de facturación, recaudación, implementación de productos, atención al cliente y data warehouse de VTR.",
+          "Actué como Jefe de Proyecto en iniciativas con equipos de hasta 5 personas, a cargo del ciclo de vida completo y la comunicación directa con las áreas del cliente.",
+          "Inicié en soporte N1/N2 resolviendo incidencias a nivel de base de datos y automatizando procesos mediante shell scripting."
+        ],
+        "stack": ["PL/SQL (Oracle 9i)", "Shell (Unix)", "Java", "PHP", ".NET", "Visual Basic"]
+      },
+      {
+        "role": "Desarrollador (Práctica profesional)",
+        "company": "Artie Consultores",
+        "client": "Esval · Inmobiliaria Numancia · Enjoy",
+        "location": "Viña del Mar, Chile",
+        "start": "2012-10",
+        "end": "2013-04",
+        "bullets": [
+          "Soporte de aplicaciones y desarrollos para empresas como Esval, Inmobiliaria Numancia y Casino Enjoy."
+        ],
+        "stack": []
+      }
+    ],
+
+    "framework": {
+      "title": "Framework agéntico propio",
+      "subtitle": "Del requerimiento al despliegue, orquestado por agentes",
+      "description": "Framework que gestiona el ciclo de vida completo de un proyecto de software con agentes especializados conectados a las herramientas del equipo vía MCP, con guardrails y validación humana en cada etapa.",
+      "steps": [
+        { "name": "Discovery", "detail": "Lee contexto de Confluence y genera épicas e historias de usuario en Jira." },
+        { "name": "Diseño", "detail": "Interpreta diseños de Figma y documentación técnica para definir la solución." },
+        { "name": "Desarrollo", "detail": "Construye frontend y backend a partir de las HDU con Context Engineering (rules, skills, subagentes)." },
+        { "name": "QA", "detail": "Genera casos de prueba y los ejecuta automáticamente (E2E)." },
+        { "name": "Entrega", "detail": "Actualiza Jira y Confluence, abre PRs y deja trazabilidad completa." }
+      ],
+      "tools": ["Jira", "Confluence", "Figma", "GitHub / GitLab", "Claude Code", "MCP"]
+    },
+
+    "education": [
+      { "degree": "Técnico Universitario en Informática (Titulado)", "school": "Universidad Técnica Federico Santa María (UTFSM)", "location": "Valparaíso", "start": "2009", "end": "2013" }
+    ],
+    "certifications": ["Scrum Master Certified"],
+    "languages": [
+      { "name": "Español", "level": "Nativo", "pct": 100 },
+      { "name": "Inglés", "level": "Intermedio · lectura técnica fluida (documentación, especificaciones IATA, APIs)", "pct": 60 }
+    ],
+    "softSkills": "Liderazgo técnico, comunicación efectiva con equipos multidisciplinarios y stakeholders de negocio, resolución analítica de problemas, mentoría y trabajo bajo metodologías ágiles (Scrum/Kanban).",
+
+    "projects": [
+      { "name": "Wabot", "desc": "Módulo npm para crear chatbots de WhatsApp de forma rápida y sencilla.", "repo": "wabot", "tags": ["Node.js", "Chatbots", "npm"] },
+      { "name": "StableDiffusionJS", "desc": "Módulo npm para generar imágenes a partir de texto con Stable Diffusion.", "repo": "stable-difussion-js", "tags": ["IA generativa", "npm"] },
+      { "name": "Photo2Anime", "desc": "Transforma una selfie en una imagen estilo anime.", "repo": "photo2anime", "tags": ["IA", "npm"] },
+      { "name": "PerplexityAI", "desc": "Búsqueda de información y noticias resumidas usando IA de Perplexity.", "repo": "perplexityai", "tags": ["IA", "LLM", "npm"] },
+      { "name": "Lukita", "desc": "Tus descuentos en un mapa: app Android + web con API en Hono y Supabase.", "repo": "lukita", "tags": ["React Native", "Hono", "Supabase"] },
+      { "name": "Betel+", "desc": "Libreta de notas para apoderados del portal Betel Colegios (Android y web).", "repo": "betel-plus", "url": "https://betel-plus.vercel.app", "tags": ["TypeScript", "Mobile"] },
+      { "name": "Cultoteca", "desc": "App para compartir películas, series, libros y mangas con amigos.", "repo": "cultoteca", "url": "https://cultoteca.vercel.app", "tags": ["TypeScript", "Next.js"] },
+      { "name": "OffersChile", "desc": "Detecta ofertas en tiendas online chilenas y notifica por Telegram.", "repo": "offersChile", "tags": ["Scraping", "Telegram"] },
+      { "name": "SmartMirror", "desc": "Espejo inteligente con asistente virtual propio: clima, multimedia, cámara de seguridad y más.", "tags": ["IoT", "Asistente virtual"] },
+      { "name": "Indicadores Chile", "desc": "Módulo npm con los principales indicadores económicos y divisas de Chile.", "repo": "indicadores-chile", "tags": ["npm", "API"] }
+    ],
+    "interests": ["Inteligencia Artificial", "Domótica", "Cómics", "Cubos Rubik", "Deportes"],
+
+    "ui": {
+      "nav": { "about": "Perfil", "framework": "Framework", "experience": "Experiencia", "skills": "Skills", "projects": "Proyectos", "contact": "Contacto" },
+      "about": "Perfil profesional",
+      "experience": "Experiencia profesional",
+      "skills": "Competencias técnicas",
+      "projects": "Open source y proyectos",
+      "education": "Formación y certificaciones",
+      "languages": "Idiomas",
+      "contact": "¿Conversamos?",
+      "contactText": "Estoy abierto a roles de liderazgo técnico, engineering management y AI engineering. Escríbeme y te respondo pronto.",
+      "downloadCv": "Descargar CV",
+      "downloadDocx": "CV en Word",
+      "copyEmail": "Copiar email",
+      "copied": "¡Email copiado!",
+      "present": "Presente",
+      "current": "Actual",
+      "client": "Cliente",
+      "searchPlaceholder": "Busca tecnologías, empresas, roles… (ej: CUSS, Java, LATAM)",
+      "searchHint": "Buscar",
+      "noResults": "Sin resultados para",
+      "results": "resultados",
+      "filterAll": "Todo",
+      "stars": "estrellas",
+      "viewRepo": "Ver repo",
+      "viewSite": "Ver sitio",
+      "loading": "Inicializando agentes",
+      "githubActivity": "Actividad en GitHub",
+      "years": "años",
+      "years1": "año",
+      "months": "meses",
+      "months1": "mes",
+      "scrollHint": "scroll",
+      "terminalHint": "Tip: presiona ⌘K / Ctrl+K para buscar o ` para abrir la terminal",
+      "terminalWelcome": "Bienvenido a luis-cli. Escribe 'help' para ver los comandos."
+    }
+  },
+
+  "en": {
+    "title": "Engineering Team Lead · Senior Technical Lead",
+    "headline": "Engineering Team Lead | Senior Technical Lead | Java (Spring Boot) · TypeScript (Next.js, React, Angular, NestJS) | Cloud (GCP, AWS) | AI-First & Agentic Engineering | IATA CUSS / CUPPS",
+    "roles": ["Engineering Team Lead", "Senior Technical Lead", "AI-First & Agentic Engineer", "Software Architect", "Full Stack Developer"],
+    "tagline": "I lead teams that ship mission-critical software with 100% agentic workflows.",
+    "availability": "Open to new opportunities",
+
+    "summary": [
+      "University-level Computer Technician (UTFSM) with 13+ years of experience in software development, technical leadership and team management for mission-critical industries (airlines and airports, telecommunications, healthcare and pension/finance). Proven track record leading cross-functional teams of up to 13 people and designing microservices, REST APIs and micro-frontends with Java (8/11/17, Spring Boot), TypeScript/JavaScript (Next.js, React, Angular, Node.js/NestJS) and Python, on SQL/NoSQL databases and cloud environments (GCP, AWS and OpenShift).",
+      "Specialized in digital transformation of legacy systems, integration of airport physical devices under IATA standards (CUSS 1.x / 2.x and CUPPS) and modern engineering practices: microservices architecture, CI/CD, data migration (ETL), code quality and agile methodologies (Certified Scrum Master). I lead teams with an AI-First, agentic engineering workflow —I designed my own agentic framework that orchestrates the full project lifecycle, connected via MCP to Jira, Confluence, Figma and code repositories, with Context Engineering (rules, skills and subagents) and human-in-the-loop guardrails— to maximize delivery speed, quality and traceability."
+    ],
+
+    "stats": [
+      { "value": 13, "suffix": "+", "label": "years of experience", "auto": "years" },
+      { "value": 13, "suffix": "", "label": "people in teams led" },
+      { "value": 6, "suffix": "", "label": "enterprise clients" },
+      { "value": 100, "suffix": "%", "label": "agentic workflow in my current team" }
+    ],
+
+    "skills": [
+      {
+        "id": "ai",
+        "icon": "sparkles",
+        "group": "AI Engineering & agentic workflow",
+        "items": ["Claude Code", "GitHub Copilot", "Cursor", "Gemini CLI", "Context Engineering (CLAUDE.md / AGENTS.md, rules, skills, subagents)", "Multi-agent workflows", "LangChain / LangGraph", "MCP servers & tool calling", "LLM APIs (Anthropic Claude, OpenAI, Gemini)", "RAG", "Evals & guardrails (JSON Schema / Zod)", "Human-in-the-loop", "AI-generated user stories, test cases & E2E QA", "Chatbots (WhatsApp, Telegram)"]
+      },
+      {
+        "id": "iata",
+        "icon": "plane",
+        "group": "Airports & IATA",
+        "items": ["IATA CUSS 1.x (1.5)", "IATA CUSS 2.x (specification)", "CUPPS", "Self-service kiosks (self check-in)", "Phygital platforms", "Airport peripherals (boarding pass & bag tag printers, document and barcode readers)"]
+      },
+      {
+        "id": "backend",
+        "icon": "server",
+        "group": "Backend & APIs",
+        "items": ["Java 8/11/17", "Spring Boot", "Node.js", "NestJS", "Express", "Koa", "Hono", "Python", "PHP (Laravel)", "PL/SQL", "Microservices", "REST APIs (OpenAPI)"]
+      },
+      {
+        "id": "frontend",
+        "icon": "layout",
+        "group": "Frontend & mobile",
+        "items": ["TypeScript", "JavaScript (ES6+)", "Next.js 15", "React", "Angular 15 (micro-frontends)", "AngularJS", "React Native / Expo", "HTML5 / CSS3", "Hugo"]
+      },
+      {
+        "id": "cloud",
+        "icon": "cloud",
+        "group": "Cloud, DevOps & quality",
+        "items": ["Google Cloud (GCP)", "AWS (EC2, Lambda)", "OpenShift", "Docker", "GitLab CI/CD", "GitHub Actions", "Vercel", "Jest", "JUnit", "Code review & coding standards"]
+      },
+      {
+        "id": "data",
+        "icon": "database",
+        "group": "Data",
+        "items": ["PostgreSQL", "Oracle (9i/10g)", "MongoDB", "MySQL", "Supabase", "Oracle Data Integrator (ODI)", "ETL & legacy data migration", "Data warehouse", "SQL modeling & tuning"]
+      },
+      {
+        "id": "lead",
+        "icon": "users",
+        "group": "Leadership & management",
+        "items": ["Technical leadership", "Engineering management", "Certified Scrum Master", "Scrum / Kanban", "User discovery", "Solution architecture", "Stakeholder management", "Team mentoring"]
+      }
+    ],
+
+    "experience": [
+      {
+        "role": "Engineering Team Lead (ETL) · Senior Technical Lead",
+        "company": "NTT DATA",
+        "client": "LATAM Airlines",
+        "location": "Valparaíso, Chile",
+        "start": "2025-07",
+        "end": null,
+        "current": true,
+        "bullets": [
+          "Lead, as Engineering Team Lead, the LATAM Airlines development cell under a 100% agentic operating model, coordinating teams split by layer (frontend, backend and CUSS integration) from planning to deployment.",
+          "Lead the Phygital Airport Devices platform, responsible for integrating and managing physical airport devices under IATA standards for operation in CUSS and CUPPS common-use environments.",
+          "Lead the technology renewal of the self-service check-in kiosk application implementing the IATA CUSS 1.x (1.5) standard, with command of the CUSS 2.x specification and manuals for the platform's evolution.",
+          "Designed and built my own agentic framework that manages the full project lifecycle, connected via MCP to Jira, Confluence, Figma and repositories: it generates user stories and technical documentation, creates and automatically runs test cases, and builds frontend from user stories and Figma designs, with guardrails and human-in-the-loop validation."
+        ],
+        "stack": ["Java 17", "Spring Boot", "Next.js 15", "TypeScript", "GCP", "IATA CUSS 1.5 / 2.x", "CUPPS", "Claude Code", "MCP", "Jira", "Confluence", "Figma"]
+      },
+      {
+        "role": "Technical Lead",
+        "company": "NTT DATA",
+        "client": "AFP Habitat",
+        "location": "Valparaíso, Chile",
+        "start": "2024-09",
+        "end": "2025-07",
+        "bullets": [
+          "Technically led the development team in the digital transformation of AFP Habitat's legacy systems, starting with the full pension payment system, with zero tolerance for errors in payout calculations.",
+          "Took part in the whole product lifecycle: user discovery, user story definition, development, testing and go-live, proposing architecture and ways of working to the team and the client.",
+          "Enforced development and quality standards through code reviews on a Java 17 microservices and Angular 15 micro-frontends architecture."
+        ],
+        "stack": ["Java 17", "Spring Boot", "Microservices", "Angular 15", "Micro-frontends"]
+      },
+      {
+        "role": "Solutions Team Leader",
+        "company": "NTT DATA",
+        "client": "Clínica Las Condes · WOM",
+        "location": "Valparaíso, Chile",
+        "start": "2022-02",
+        "end": "2024-07",
+        "bullets": [
+          "Clínica Las Condes: led a team of up to 12 people (developers and QA), taking part in architecture decisions with software architects and in client meetings, under an agile methodology.",
+          "Provided technical guidance and ensured code quality and best practices in React/Next.js applications and Node.js/NestJS services on PostgreSQL.",
+          "WOM: led teams of up to 6 people building and evolving microservices, owning the full CI/CD flow on OpenShift and GitLab."
+        ],
+        "stack": ["React", "Next.js", "Node.js", "NestJS", "PostgreSQL", "Jest", "Java", "Spring Boot", "Koa", "Oracle PL/SQL", "JUnit", "Docker", "OpenShift", "GitLab CI"]
+      },
+      {
+        "role": "Application Development Specialist · Area Manager",
+        "company": "Accenture",
+        "client": "Telefónica (Movistar)",
+        "location": "Valparaíso, Chile",
+        "start": "2020-11",
+        "end": "2022-02",
+        "bullets": [
+          "Led teams of up to 13 people across the full development and maintenance cycle of Telefónica's public website, including productivity reporting and technical guidance.",
+          "Built the Disney+ (and other services) subscription system billed through the phone invoice, the renewal of the public complaints system and captcha protection for public forms.",
+          "Implemented GitLab and CI/CD pipelines for branch-based deployments, and managed AWS development environments (EC2, Lambda, security controls) as well as production systems."
+        ],
+        "stack": ["PHP (Laravel)", "Hugo", "Node.js", "MySQL", "AWS", "GitLab CI/CD"]
+      },
+      {
+        "role": "Application Development Senior Analyst · Project Manager",
+        "company": "Accenture",
+        "client": "VTR · Telefónica",
+        "location": "Valparaíso, Chile",
+        "start": "2016-02",
+        "end": "2020-11",
+        "bullets": [
+          "Led the migration of VTR legacy systems to new Oracle platforms, including data extraction, transformation and loading (ETL) with Oracle Data Integrator, shell scripting, Node.js and Java.",
+          "Automated operational processes to the point of eliminating the team's on-call shift system, with process monitoring from a mobile app.",
+          "Designed database models and flow diagrams, tuned database and application performance, and proposed new projects and improvements to the client.",
+          "Led a team of up to 13 people (developers, QA and UX/UI) for Telefónica maintaining the public website with Kanban and daily priorities."
+        ],
+        "stack": ["Oracle", "PL/SQL", "Oracle Data Integrator", "Shell (Unix)", "Node.js", "Java"]
+      },
+      {
+        "role": "Full Stack Developer · Associate → Analyst",
+        "company": "Accenture",
+        "client": "VTR",
+        "location": "Valparaíso, Chile",
+        "start": "2013-04",
+        "end": "2016-02",
+        "bullets": [
+          "Built new modules for VTR's billing, collections, product provisioning, customer care and data warehouse systems.",
+          "Acted as Project Manager on initiatives with teams of up to 5 people, owning the full lifecycle and direct communication with client areas.",
+          "Started in L1/L2 support solving database-level incidents and automating processes with shell scripting."
+        ],
+        "stack": ["PL/SQL (Oracle 9i)", "Shell (Unix)", "Java", "PHP", ".NET", "Visual Basic"]
+      },
+      {
+        "role": "Developer (Internship)",
+        "company": "Artie Consultores",
+        "client": "Esval · Inmobiliaria Numancia · Enjoy",
+        "location": "Viña del Mar, Chile",
+        "start": "2012-10",
+        "end": "2013-04",
+        "bullets": [
+          "Application support and development for companies such as Esval, Inmobiliaria Numancia and Enjoy Casino."
+        ],
+        "stack": []
+      }
+    ],
+
+    "framework": {
+      "title": "My own agentic framework",
+      "subtitle": "From requirement to deployment, orchestrated by agents",
+      "description": "A framework that manages the full software project lifecycle with specialized agents connected to the team's tools via MCP, with guardrails and human validation at every stage.",
+      "steps": [
+        { "name": "Discovery", "detail": "Reads context from Confluence and generates epics and user stories in Jira." },
+        { "name": "Design", "detail": "Interprets Figma designs and technical docs to define the solution." },
+        { "name": "Build", "detail": "Builds frontend and backend from user stories using Context Engineering (rules, skills, subagents)." },
+        { "name": "QA", "detail": "Generates test cases and runs them automatically (E2E)." },
+        { "name": "Deliver", "detail": "Updates Jira and Confluence, opens PRs and keeps full traceability." }
+      ],
+      "tools": ["Jira", "Confluence", "Figma", "GitHub / GitLab", "Claude Code", "MCP"]
+    },
+
+    "education": [
+      { "degree": "University Computer Technician (Graduated)", "school": "Universidad Técnica Federico Santa María (UTFSM)", "location": "Valparaíso", "start": "2009", "end": "2013" }
+    ],
+    "certifications": ["Scrum Master Certified"],
+    "languages": [
+      { "name": "Spanish", "level": "Native", "pct": 100 },
+      { "name": "English", "level": "Intermediate · fluent technical reading (documentation, IATA specifications, APIs)", "pct": 60 }
+    ],
+    "softSkills": "Technical leadership, effective communication with cross-functional teams and business stakeholders, analytical problem solving, mentoring and agile methodologies (Scrum/Kanban).",
+
+    "projects": [
+      { "name": "Wabot", "desc": "npm module to build WhatsApp chatbots quickly and easily.", "repo": "wabot", "tags": ["Node.js", "Chatbots", "npm"] },
+      { "name": "StableDiffusionJS", "desc": "npm module to generate images from text with Stable Diffusion.", "repo": "stable-difussion-js", "tags": ["Generative AI", "npm"] },
+      { "name": "Photo2Anime", "desc": "Turns a selfie into an anime-style image.", "repo": "photo2anime", "tags": ["AI", "npm"] },
+      { "name": "PerplexityAI", "desc": "Information search and summarized news using Perplexity AI.", "repo": "perplexityai", "tags": ["AI", "LLM", "npm"] },
+      { "name": "Lukita", "desc": "Your discounts on a map: Android + web app with a Hono and Supabase API.", "repo": "lukita", "tags": ["React Native", "Hono", "Supabase"] },
+      { "name": "Betel+", "desc": "Grade book for parents on the Betel Colegios portal (Android and web).", "repo": "betel-plus", "url": "https://betel-plus.vercel.app", "tags": ["TypeScript", "Mobile"] },
+      { "name": "Cultoteca", "desc": "App to share movies, series, books and manga with friends.", "repo": "cultoteca", "url": "https://cultoteca.vercel.app", "tags": ["TypeScript", "Next.js"] },
+      { "name": "OffersChile", "desc": "Detects deals in Chilean online stores and notifies via Telegram.", "repo": "offersChile", "tags": ["Scraping", "Telegram"] },
+      { "name": "SmartMirror", "desc": "Smart mirror with a home-made virtual assistant: weather, media, security camera and more.", "tags": ["IoT", "Virtual assistant"] },
+      { "name": "Indicadores Chile", "desc": "npm module with Chile's main economic indicators and currency rates.", "repo": "indicadores-chile", "tags": ["npm", "API"] }
+    ],
+    "interests": ["Artificial Intelligence", "Home automation", "Comics", "Rubik's cubes", "Sports"],
+
+    "ui": {
+      "nav": { "about": "Profile", "framework": "Framework", "experience": "Experience", "skills": "Skills", "projects": "Projects", "contact": "Contact" },
+      "about": "Professional profile",
+      "experience": "Professional experience",
+      "skills": "Technical skills",
+      "projects": "Open source & projects",
+      "education": "Education & certifications",
+      "languages": "Languages",
+      "contact": "Let's talk",
+      "contactText": "I'm open to technical leadership, engineering management and AI engineering roles. Drop me a line and I'll get back to you soon.",
+      "downloadCv": "Download CV",
+      "downloadDocx": "Word CV",
+      "copyEmail": "Copy email",
+      "copied": "Email copied!",
+      "present": "Present",
+      "current": "Current",
+      "client": "Client",
+      "searchPlaceholder": "Search technologies, companies, roles… (e.g. CUSS, Java, LATAM)",
+      "searchHint": "Search",
+      "noResults": "No results for",
+      "results": "results",
+      "filterAll": "All",
+      "stars": "stars",
+      "viewRepo": "View repo",
+      "viewSite": "View site",
+      "loading": "Booting agents",
+      "githubActivity": "GitHub activity",
+      "years": "yrs",
+      "years1": "yr",
+      "months": "mos",
+      "months1": "mo",
+      "scrollHint": "scroll",
+      "terminalHint": "Tip: press ⌘K / Ctrl+K to search or ` to open the terminal",
+      "terminalWelcome": "Welcome to luis-cli. Type 'help' to see available commands."
+    }
+  }
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV · Luis Alberto Cruz García</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     CV imprimible. Edita los textos en /data/cv.json
+     Abre /cv/?lang=es o /cv/?lang=en y usa Ctrl/⌘+P → Guardar como PDF
+     ========================================================= */
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #1d4ed8;
+    --accent-soft: #e0e7ff;
+    --line: #e2e8f0;
+  }
+  @page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: var(--ink); font-size: 10pt; line-height: 1.45; background: #f1f5f9;
+  }
+  .page { max-width: 210mm; margin: 24px auto; background: #fff; padding: 14mm 15mm; box-shadow: 0 10px 40px rgba(15,23,42,.12); }
+  @media print { body { background: #fff; } .page { margin: 0; padding: 0; box-shadow: none; max-width: none; } .toolbar { display: none !important; } }
+
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 12px; }
+  h1 { font-size: 22pt; font-weight: 800; letter-spacing: -.02em; margin: 0 0 4px; text-transform: uppercase; }
+  .headline { font-weight: 600; font-size: 10pt; color: var(--ink); margin: 0 0 6px; }
+  .contact { color: var(--muted); font-size: 9pt; display: flex; flex-wrap: wrap; gap: 2px 0; }
+  .contact span:not(:last-child)::after { content: "|"; margin: 0 7px; color: #94a3b8; }
+  .contact a { color: var(--accent); text-decoration: none; }
+
+  h2 {
+    font-size: 11pt; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: .04em;
+    margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--line); break-after: avoid;
+  }
+  p { margin: 0 0 6px; }
+  ul { margin: 0; padding-left: 16px; }
+  li { margin: 0 0 3px; }
+  li::marker { color: var(--accent); }
+
+  .skills li b { font-weight: 700; }
+  .job { margin-bottom: 9px; }
+  .job-head, .job-sub { break-after: avoid; }
+  li { break-inside: avoid; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .job-role { font-weight: 700; font-size: 10.5pt; }
+  .job-date { color: var(--muted); font-size: 9pt; white-space: nowrap; font-weight: 500; }
+  .job-sub { font-style: italic; color: var(--muted); margin-bottom: 3px; font-size: 9.5pt; }
+  .job-sub b { font-style: normal; color: var(--ink); font-weight: 600; }
+  .stack { font-style: italic; color: var(--muted); font-size: 9pt; }
+  .stack b { font-style: normal; color: var(--ink); }
+  .tag { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 0 6px; font-size: 8pt; font-weight: 700; margin-left: 6px; vertical-align: 1px; }
+  .projects { columns: 2; column-gap: 18px; }
+  .projects li { break-inside: avoid; }
+
+  .toolbar { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; z-index: 10; }
+  .toolbar a, .toolbar button {
+    font: 600 13px Inter, sans-serif; background: var(--ink); color: #fff; border: 0; border-radius: 8px;
+    padding: 9px 14px; cursor: pointer; text-decoration: none;
+  }
+  .toolbar a.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="ghost" id="langSwitch" href="?lang=en">EN</a>
+  <a class="ghost" href="../">← Web</a>
+  <button onclick="window.print()">Imprimir / PDF</button>
+</div>
+<main class="page" id="cv"></main>
+
+<script>
+(async () => {
+  const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es';
+  document.documentElement.lang = lang;
+  const sw = document.getElementById('langSwitch');
+  sw.textContent = lang === 'es' ? 'EN' : 'ES';
+  sw.href = '?lang=' + (lang === 'es' ? 'en' : 'es');
+
+  const data = await fetch('../data/cv.json').then(r => r.json());
+  const m = data.meta, d = data[lang];
+  const L = lang === 'es'
+    ? { profile: 'Perfil profesional', skills: 'Competencias técnicas y AI Engineering', exp: 'Experiencia profesional', edu: 'Formación, certificaciones e idiomas', oss: 'Open source y proyectos personales', degree: 'Formación', certs: 'Certificaciones', langs: 'Idiomas', soft: 'Competencias clave', present: 'Presente', client: 'Cliente', stack: 'Stack', months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'] }
+    : { profile: 'Professional profile', skills: 'Technical skills & AI Engineering', exp: 'Professional experience', edu: 'Education, certifications & languages', oss: 'Open source & side projects', degree: 'Education', certs: 'Certifications', langs: 'Languages', soft: 'Key skills', present: 'Present', client: 'Client', stack: 'Stack', months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] };
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmt = ym => { if (!ym) return L.present; const [y, mo] = ym.split('-'); return mo ? `${L.months[+mo - 1]} ${y}` : y; };
+
+  document.title = `CV · ${m.name}`;
+  document.getElementById('cv').innerHTML = `
+    <header>
+      <h1>${esc(m.name)}</h1>
+      <p class="headline">${esc(d.headline)}</p>
+      <div class="contact">
+        <span>${esc(m.location)}</span>
+        <span>${esc(m.phone)}</span>
+        <span><a href="mailto:${m.email}">${esc(m.email)}</a></span>
+        <span>LinkedIn: <a href="${m.linkedin}">${esc(m.linkedinLabel)}</a></span>
+        <span>GitHub: <a href="${m.github}">${esc(m.githubUser)}</a></span>
+        <span>Web: <a href="${m.website}">${esc(m.website.replace('https://', ''))}</a></span>
+      </div>
+    </header>
+
+    <h2>${L.profile}</h2>
+    ${d.summary.map(p => `<p>${esc(p)}</p>`).join('')}
+
+    <h2>${L.skills}</h2>
+    <ul class="skills">
+      ${d.skills.map(s => `<li><b>${esc(s.group)}:</b> ${s.items.map(esc).join(', ')}.</li>`).join('')}
+    </ul>
+
+    <h2>${L.exp}</h2>
+    ${d.experience.map(j => `
+      <div class="job">
+        <div class="job-head">
+          <div class="job-role">${esc(j.role)}${j.current ? `<span class="tag">${lang === 'es' ? 'ACTUAL' : 'CURRENT'}</span>` : ''}</div>
+          <div class="job-date">${fmt(j.start)} – ${fmt(j.end)}</div>
+        </div>
+        <div class="job-sub"><b>${esc(j.company)}</b> | ${L.client}: ${esc(j.client)} | ${esc(j.location)}</div>
+        <ul>
+          ${j.bullets.map(b => `<li>${esc(b)}</li>`).join('')}
+          ${j.stack.length ? `<li class="stack"><b>${L.stack}:</b> ${j.stack.map(esc).join(', ')}.</li>` : ''}
+        </ul>
+      </div>`).join('')}
+
+    <h2>${L.edu}</h2>
+    <ul>
+      ${d.education.map(e => `<li><b>${esc(e.degree)}</b> – <i>${esc(e.school)}, ${esc(e.location)}</i> | ${e.start} – ${e.end}</li>`).join('')}
+      <li><b>${L.certs}:</b> ${d.certifications.map(esc).join(' | ')}</li>
+      <li><b>${L.langs}:</b> ${d.languages.map(l => `${esc(l.name)} (${esc(l.level)})`).join(' | ')}</li>
+      <li><b>${L.soft}:</b> ${esc(d.softSkills)}</li>
+    </ul>
+
+    <h2>${L.oss}</h2>
+    <ul class="projects">
+      ${d.projects.map(p => `<li><b>${esc(p.name)}</b> – ${esc(p.desc)}</li>`).join('')}
+    </ul>
+  `;
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>
