@@ -17,17 +17,19 @@ from docx.shared import Cm, Pt, RGBColor
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "cv.json").read_text(encoding="utf-8"))
 
-NAVY = RGBColor(0x0B, 0x14, 0x37)
-INDIGO = RGBColor(0x4F, 0x46, 0xE5)
-CYAN = RGBColor(0x08, 0x91, 0xB2)
-VIOLET = RGBColor(0x7C, 0x3A, 0xED)
-INK = RGBColor(0x0F, 0x17, 0x2A)
-MUTED = RGBColor(0x47, 0x55, 0x69)
+NAVY = RGBColor(0x1D, 0x1A, 0x16)  # tinta
+INDIGO = RGBColor(0xC4, 0x50, 0x2A)  # terracota
+CYAN = RGBColor(0x2F, 0x5D, 0x4F)  # verde bosque
+VIOLET = RGBColor(0xA8, 0x74, 0x12)  # mostaza oscuro
+INK = RGBColor(0x1D, 0x1A, 0x16)
+MUTED = RGBColor(0x6A, 0x62, 0x57)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 LILAC = RGBColor(0xC7, 0xD2, 0xFE)
 AQUA = RGBColor(0xA5, 0xF3, 0xFC)
 FONT = "Calibri"
+SERIF = "Georgia"
 PAGE_W = 21.0
+SEC = 0
 MARGIN = 1.6
 
 LABELS = {
@@ -115,32 +117,35 @@ def header(doc, m, d):
     widths = (Cm(4.3), Cm(inner - 4.3))
     for c, w in zip(t.rows[0].cells, widths):
         c.width = w
-        shade(c, "0B1437")
+        shade(c, "F3EDE2")
         c.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
     a, b = t.rows[0].cells
     cell_margins(a, top=0.5, bottom=0.5, left=0.5, right=0.2)
     cell_margins(b, top=0.5, bottom=0.5, left=0.3, right=0.5)
 
     p = a.paragraphs[0]
-    p.add_run().add_picture(str(ROOT / m["photoPrint"]), width=Cm(3.4))
+    p.add_run().add_picture(str(ROOT / "assets/img/luis-square.jpg"), width=Cm(3.3))
 
     p = b.paragraphs[0]; spacing(p, after=0)
-    run(p, m["name"], bold=True, color=WHITE, size=22)
+    parts = m["name"].split(" ")
+    run(p, " ".join(parts[:2]) + " ", bold=True, color=INK, size=24, font=SERIF)
+    run(p, " ".join(parts[2:]), italic=True, color=INDIGO, size=24, font=SERIF)
     p = b.add_paragraph(); spacing(p, after=1)
-    run(p, d["title"], bold=True, color=AQUA, size=12)
+    run(p, "— ", bold=True, color=INDIGO, size=11)
+    run(p, d["title"], bold=True, color=INK, size=11, font="Consolas")
     p = b.add_paragraph(); spacing(p, after=5)
     tech = " · ".join(x.strip() for x in d["headline"].split("|")[2:])
-    run(p, tech, color=LILAC, size=8.5)
+    run(p, tech, color=MUTED, size=8.5)
     p = b.add_paragraph(); spacing(p, after=1)
-    run(p, f'{m["location"]}   ·   {m["phone"]}   ·   {m["email"]}', color=WHITE, size=8.5)
+    run(p, f'{m["location"]}   ·   {m["phone"]}   ·   {m["email"]}', color=INK, size=8.5)
     p = b.add_paragraph(); spacing(p, after=0)
-    run(p, f'in/{m["linkedinLabel"]}   ·   github.com/{m["githubUser"]}   ·   {m["website"].replace("https://", "")}', color=WHITE, size=8.5)
+    run(p, f'in/{m["linkedinLabel"]}   ·   github.com/{m["githubUser"]}   ·   {m["website"].replace("https://", "")}', color=INDIGO, size=8.5)
 
     # gradient-like accent strip
     s = doc.add_table(rows=1, cols=3)
     s.alignment = WD_TABLE_ALIGNMENT.CENTER
     table_borders(s)
-    for c, col in zip(s.rows[0].cells, ("4F46E5", "7C3AED", "0891B2")):
+    for c, col in zip(s.rows[0].cells, ("C4502A", "1D1A16", "1D1A16")):
         c.width = Cm(inner / 3); shade(c, col)
         cp = c.paragraphs[0]; spacing(cp, after=0, line=0.5); run(cp, " ", size=2)
     tr = s.rows[0]._tr
@@ -149,9 +154,11 @@ def header(doc, m, d):
 
 def heading(doc, text):
     p = doc.add_paragraph(); spacing(p, before=12, after=5)
-    run(p, "■ ", bold=True, color=INDIGO, size=12)
-    run(p, text.upper(), bold=True, color=NAVY, size=12)
-    para_border(p, color="C7D2FE", size=8, space=2)
+    global SEC
+    SEC += 1
+    run(p, f"{SEC:02d}. ", italic=True, color=INDIGO, size=11, font=SERIF)
+    run(p, text, bold=True, color=NAVY, size=15, font=SERIF)
+    para_border(p, color="1D1A16", size=6, space=2)
     keep_next(p)
 
 
@@ -171,7 +178,7 @@ def skills_table(doc, skills):
     t = doc.add_table(rows=len(rows), cols=2)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     table_borders(t, color="FFFFFF", size=12)
-    colors = ["EEF2FF", "ECFEFF", "F5F3FF"]
+    colors = ["F8E6DD", "E3EDE8", "F8EDD6"]
     titles = [INDIGO, CYAN, VIOLET]
     k = 0
     for r, group in zip(t.rows, rows):
@@ -182,13 +189,15 @@ def skills_table(doc, skills):
             c.width = Cm(inner if len(group) == 1 else inner / 2)
             shade(c, colors[k % 3]); cell_margins(c, top=0.15, bottom=0.15, left=0.25, right=0.25)
             p = c.paragraphs[0]; spacing(p, after=1)
-            run(p, s["group"].upper(), bold=True, color=titles[k % 3], size=8.5)
+            run(p, s["group"], bold=True, color=titles[k % 3], size=10, font=SERIF)
             p = c.add_paragraph(); spacing(p, after=0)
             run(p, "  ·  ".join(s["items"]), color=INK, size=8.8)
             k += 1
 
 
 def build(lang):
+    global SEC
+    SEC = 0
     d, m, L = DATA[lang], DATA["meta"], LABELS[lang]
     doc = Document()
     sec = doc.sections[0]
@@ -215,14 +224,14 @@ def build(lang):
         p = doc.add_paragraph(); spacing(p, before=7, after=0)
         keep_next(p)
         p.paragraph_format.tab_stops.add_tab_stop(tab, WD_TAB_ALIGNMENT.RIGHT)
-        run(p, "● ", color=RGBColor(0x10, 0xB9, 0x81) if j.get("current") else INDIGO, size=10)
-        run(p, j["role"], bold=True, color=NAVY, size=11)
+        run(p, "● ", color=CYAN if j.get("current") else INK, size=10)
+        run(p, j["role"], bold=True, color=NAVY, size=11.5, font=SERIF)
         end = L["current"].capitalize() if j.get("current") else fmt(j["end"], L)
-        run(p, f'\t{fmt(j["start"], L)} – {end}', bold=True, color=INDIGO, size=9)
+        run(p, f'\t{fmt(j["start"], L)} – {end}', color=INDIGO, size=9, font="Consolas")
         p = doc.add_paragraph(); spacing(p, after=2)
         keep_next(p)
         p.paragraph_format.left_indent = Cm(0.45)
-        run(p, j["company"], bold=True, color=CYAN, size=9.5)
+        run(p, j["company"], bold=True, color=INDIGO, size=9.5)
         run(p, f' · {L["client"]}: {j["client"]} · {j["location"]}', color=MUTED, size=9.5)
         for b in j["bullets"]:
             bullet(doc, [(b, {})], size=9.8)
@@ -245,12 +254,12 @@ def build(lang):
         groups.setdefault(pr["cat"], []).append(pr)
     for cat, items in groups.items():
         p = doc.add_paragraph(); spacing(p, before=4, after=1); keep_next(p)
-        run(p, d["projectCats"][cat].upper(), bold=True, color=CYAN, size=9)
+        run(p, d["projectCats"][cat], bold=True, italic=True, color=CYAN, size=10.5, font=SERIF)
         for pr in items:
             bullet(doc, [(pr["name"], dict(bold=True)), (" — " + pr["desc"], dict(color=MUTED))], size=9, after=1)
 
     p = doc.add_paragraph(); spacing(p, before=10, after=0)
-    para_border(p, side="top", color="E2E8F0", size=6, space=4)
+    para_border(p, side="top", color="E2D8C6", size=6, space=4)
     run(p, f'{L["more"]} {m["website"].replace("https://", "")}', color=MUTED, size=8.5)
     p.alignment = 1
 
