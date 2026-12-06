@@ -12,8 +12,10 @@
   <meta property="og:title" content="Luis Cruz · Engineering Team Lead & AI-First Engineer">
   <meta property="og:description" content="13+ años liderando equipos y construyendo software crítico. Aerolíneas (IATA CUSS/CUPPS), telecom, salud y finanzas. Flujos 100% agénticos.">
   <meta property="og:url" content="https://luiscruzga.github.io/">
-  <meta property="og:image" content="https://luiscruzga.github.io/assets/img/luis.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://luiscruzga.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23c4502a'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='28' fill='%23f3ede2'>LC</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,11 +39,12 @@
 </head>
 <body>
   <!-- ===== Loader ===== -->
-  <div id="loader" aria-hidden="true">
+  <div id="loader">
     <div class="loader-inner">
       <div class="loader-logo"><span>LC</span></div>
       <pre class="loader-log" id="loaderLog"></pre>
       <div class="loader-bar"><i id="loaderBar"></i></div>
+      <button class="loader-skip mono" id="loaderSkip" type="button">skip ↵</button>
     </div>
   </div>
 
@@ -76,10 +79,12 @@
         <h1 class="hero-name" id="heroName"></h1>
         <h2 class="hero-role mono"><span id="typed"></span><span class="caret">▍</span></h2>
         <p class="hero-tagline" id="tagline"></p>
+        <p class="hero-now mono" id="heroNow"></p>
         <div class="hero-cta">
           <a class="btn btn-primary magnetic" id="cvPdf" href="cv/Luis_Cruz_CV_ES.pdf" download>
             <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg><span data-ui="downloadCv">Descargar CV</span>
           </a>
+          <a class="btn btn-ghost magnetic" href="#contact"><span data-ui="contactCta">Contactar</span></a>
           <div class="socials" id="socials"></div>
         </div>
       </div>
@@ -96,6 +101,12 @@
       <a href="#about" class="scroll-hint mono" aria-label="scroll"><span data-ui="scrollHint">scroll</span><i></i></a>
     </section>
 
+    <!-- ===== Clientes ===== -->
+    <div class="clients" id="clients">
+      <span class="clients-label mono" data-ui="workedWith"></span>
+      <div class="clients-track"><div class="clients-row" id="clientsRow"></div></div>
+    </div>
+
     <!-- ===== About ===== -->
     <section class="section" id="about" data-section>
       <h2 class="section-title reveal"><span class="num mono">01.</span><span data-ui="about"></span></h2>
@@ -103,6 +114,8 @@
         <div class="about-text reveal" id="summary"></div>
         <aside class="about-card glass reveal spotlight" id="aboutCard"></aside>
       </div>
+      <h3 class="sub-title reveal"><span data-ui="highlights"></span></h3>
+      <div class="highlights" id="highlights"></div>
     </section>
 
     <!-- ===== Framework ===== -->
@@ -135,10 +148,9 @@
       <h2 class="section-title reveal"><span class="num mono">05.</span><span data-ui="projects"></span></h2>
       <div class="skill-tabs reveal" id="projectTabs" role="tablist"></div>
       <div class="projects" id="projectGrid"></div>
-      <div class="more-wrap"><button class="btn btn-ghost" id="moreProjects"></button></div>
-      <div class="gh-activity glass reveal">
-        <h3 class="mono" data-ui="githubActivity">GitHub</h3>
-        <img id="ghChart" loading="lazy" alt="GitHub contributions" src="">
+      <div class="more-wrap">
+        <button class="btn btn-ghost" id="moreProjects"></button>
+        <a class="btn btn-ghost" id="ghMore" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5.3-1.1.3-2.4 0-3.5 0 0-1 0-3 1.5-2.6-.5-5.4-.5-8 0C6 2 5 2 5 2c-.3 1.1-.3 2.4 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1.1-.8 1.7-.2.6-.2 1.2-.2 1.8v4"/><path d="M9 18c-4.5 2-5-2-7-2"/></svg><span data-ui="moreOnGithub"></span></a>
       </div>
     </section>
 
@@ -180,6 +192,14 @@
     <div class="term-bar"><i></i><i></i><i></i><span class="mono">luis@cv: ~</span><button data-close-term aria-label="Cerrar">✕</button></div>
     <div class="term-body mono" id="termBody"></div>
     <form class="term-line mono" id="termForm"><span class="prompt">➜ ~</span><input id="termInput" autocomplete="off" spellcheck="false" aria-label="terminal"></form>
+  </div>
+
+  <!-- ===== Dock de contacto (aparece al hacer scroll) ===== -->
+  <div class="dock" id="dock" aria-hidden="true">
+    <img src="assets/img/luis.webp" alt="" width="34" height="34">
+    <div class="dock-id"><b>Luis Cruz</b><span data-ui="dockRole"></span></div>
+    <a class="dock-btn primary" id="dockCv" href="cv/Luis_Cruz_CV_ES.pdf" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg><span>CV</span></a>
+    <a class="dock-btn" id="dockMail" href="#contact"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span data-ui="contactCta"></span></a>
   </div>
 
   <div class="toast" id="toast" role="status"></div>

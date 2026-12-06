@@ -22,7 +22,7 @@
     --t1: #f8e6dd; --t2: #e3ede8; --t3: #f8edd6;
     --serif: "Fraunces", Georgia, serif; --sans: "IBM Plex Sans", Arial, sans-serif; --mono: "IBM Plex Mono", monospace;
   }
-  @page { size: A4; margin: 12mm 0 12mm 0; }
+  @page { size: A4; margin: 10mm 0 10mm 0; }
   @page :first { margin-top: 0; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -55,7 +55,7 @@
 
   /* ---------- Body ---------- */
   .body { padding: 5mm 14mm 4mm; }
-  h2 { display: flex; align-items: baseline; gap: 7px; font: 600 14pt var(--serif); color: var(--ink); margin: 12px 0 7px; break-after: avoid; letter-spacing: -.01em; }
+  h2 { display: flex; align-items: baseline; gap: 7px; font: 600 14pt var(--serif); color: var(--ink); margin: 11px 0 6px; break-after: avoid; letter-spacing: -.01em; }
   h2 .ic { display: none; }
   h2::before { counter-increment: sec; content: counter(sec, decimal-leading-zero) "."; font: italic 400 10pt var(--serif); color: var(--accent); }
   h2::after { content: ""; flex: 1; height: 1px; background: var(--ink); opacity: .7; align-self: center; margin-left: 4px; }
@@ -64,18 +64,24 @@
   .summary p:first-child::first-letter { float: left; font: 600 3.1em/.82 var(--serif); color: var(--accent); margin: .04em .03em 0 0; }
   .summary b { font-weight: 600; color: var(--ink); background: linear-gradient(transparent 60%, rgba(217,163,58,.38) 0); }
 
-  /* skills */
-  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
-  .sk { border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px 7px; break-inside: avoid; background: var(--card); }
+  /* logros */
+  .hls { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
+  .hl { position: relative; padding: 5px 9px 6px 30px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); break-inside: avoid; }
+  .hl i { position: absolute; left: 8px; top: 4px; font: italic 400 13pt var(--serif); color: var(--accent); }
+  .hl:nth-child(3n+2) i { color: var(--accent-2); }
+  .hl:nth-child(3n+3) i { color: var(--accent-3); }
+  .hl b { display: block; font: 600 9.6pt var(--serif); color: var(--ink); }
+  .hl span { display: block; font-size: 8.1pt; line-height: 1.38; color: var(--ink-2); }
+  .hl em { display: block; margin-top: 1px; font: 500 7pt var(--mono); font-style: normal; color: var(--accent); }
+
+  /* skills (compactas: una línea de texto por grupo, legible por ATS) */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
+  .sk { border-left: 2.5px solid var(--accent); padding: 1px 0 2px 8px; break-inside: avoid; }
+  .sk:nth-child(3n+2) { border-color: var(--accent-2); }
+  .sk:nth-child(3n+3) { border-color: var(--accent-3); }
   .sk.wide { grid-column: 1 / -1; }
-  .sk h3 { margin: 0 0 4px; font: 600 10pt var(--serif); color: var(--ink); display: flex; align-items: center; gap: 5px; }
-  .sk h3::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-  .sk:nth-child(3n+2) h3::before { background: var(--accent-2); }
-  .sk:nth-child(3n+3) h3::before { background: var(--accent-3); }
-  .chips { display: flex; flex-wrap: wrap; gap: 3px; }
-  .chip { font: 400 7.5pt var(--mono); padding: 1px 5px; border-radius: 4px; background: var(--t1); color: #7a2e14; }
-  .sk:nth-child(3n+2) .chip { background: var(--t2); color: #1f4237; }
-  .sk:nth-child(3n+3) .chip { background: var(--t3); color: #6e4d0e; }
+  .sk h3 { margin: 0 0 1px; font: 600 9.6pt var(--serif); color: var(--ink); }
+  .sk p { margin: 0; font-size: 8.2pt; line-height: 1.42; color: var(--ink-2); }
 
   /* experience timeline */
   .tl { position: relative; padding-left: 20px; }
@@ -93,8 +99,8 @@
   ul { margin: 0; padding-left: 13px; }
   li { margin: 0 0 2.5px; break-inside: avoid; color: var(--ink-2); }
   li::marker { color: var(--accent); content: "→ "; }
-  .stack { margin-top: 4px; }
-  .stack .chip { font-size: 7.2pt; background: var(--paper); color: var(--ink-2); border: 1px solid var(--line); }
+  .stack { margin: 3px 0 0; font: 400 7.4pt/1.45 var(--mono); color: var(--muted); }
+  .stack b { color: var(--accent-2); font-weight: 600; }
 
   /* bottom grid */
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -105,15 +111,14 @@
   .card .item span { color: var(--muted); font-size: 8.3pt; }
   .lang-row { display: flex; justify-content: space-between; gap: 8px; font-size: 8.8pt; }
   .lang-row span { color: var(--muted); font-size: 8pt; text-align: right; }
-  .bar { height: 4px; background: var(--paper); border-radius: 4px; margin: 3px 0 7px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+  .lang-row + .lang-row { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); }
 
   /* projects */
-  .pgroup { margin-bottom: 6px; break-inside: avoid; }
-  .pgroup h3 { margin: 0 0 3px; font: italic 600 9.5pt var(--serif); color: var(--accent-2); }
   .plist { columns: 2; column-gap: 14px; font-size: 8.2pt; line-height: 1.38; }
-  .plist div { break-inside: avoid; margin-bottom: 2.5px; color: var(--muted); }
+  .plist div { break-inside: avoid; margin-bottom: 3px; color: var(--muted); }
   .plist b { color: var(--ink); }
+  .pmore { margin: 3px 0 0; font-size: 8pt; color: var(--muted); }
+  .pmore a { color: var(--accent); text-decoration: none; }
   .foot { text-align: center; color: var(--dim); font-size: 7.6pt; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
   .foot a { color: var(--accent); text-decoration: none; }
 
@@ -141,8 +146,8 @@
   const data = await fetch('../data/cv.json').then(r => r.json());
   const m = data.meta, d = data[lang];
   const L = lang === 'es'
-    ? { profile: 'Perfil profesional', skills: 'Competencias técnicas', exp: 'Experiencia profesional', edu: 'Formación y certificaciones', langs: 'Idiomas', soft: 'Competencias clave', oss: 'Open source y proyectos personales', present: 'Presente', client: 'Cliente', current: 'Actual', months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'], more: 'Versión interactiva con buscador en' }
-    : { profile: 'Professional profile', skills: 'Technical skills', exp: 'Professional experience', edu: 'Education & certifications', langs: 'Languages', soft: 'Key skills', oss: 'Open source & side projects', present: 'Present', client: 'Client', current: 'Current', months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], more: 'Interactive, searchable version at' };
+    ? { profile: 'Perfil profesional', skills: 'Competencias técnicas', exp: 'Experiencia profesional', edu: 'Formación y certificaciones', langs: 'Idiomas', soft: 'Competencias clave', oss: 'Open source y proyectos personales', hl: 'Logros destacados', rest: 'Selección de', restAt: 'proyectos públicos; el resto en', present: 'Presente', client: 'Cliente', current: 'Actual', months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'], more: 'Versión interactiva con buscador en' }
+    : { profile: 'Professional profile', skills: 'Technical skills', exp: 'Professional experience', edu: 'Education & certifications', langs: 'Languages', soft: 'Key skills', oss: 'Open source & side projects', hl: 'Career highlights', rest: 'A selection of', restAt: 'public projects; the rest at', present: 'Present', client: 'Client', current: 'Current', months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], more: 'Interactive, searchable version at' };
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = ym => { if (!ym) return L.present; const [y, mo] = ym.split('-'); return mo ? `${L.months[+mo - 1]} ${y}` : y; };
@@ -162,11 +167,10 @@
   const svg = n => `<svg viewBox="0 0 24 24">${I[n]}</svg>`;
   const h2 = (ic, t) => `<h2><span class="ic">${svg(ic)}</span>${esc(t)}</h2>`;
   const KEY = lang === 'es'
-    ? ['más de 13 años', 'industrias críticas', 'Perfil políglota', 'aplicaciones monolíticas y sistemas legados', 'microservicios, micro-frontends', 'migraciones end-to-end', 'IATA', 'framework agéntico propio', 'AI-First']
-    : ['13+ years', 'mission-critical industries', 'Polyglot profile', 'monolithic applications and legacy systems', 'microservices, micro-frontends', 'end-to-end migrations', 'IATA', 'my own agentic framework', 'AI-First'];
+    ? ['más de 13 años', 'industrias críticas', 'perfil políglota', 'aplicaciones monolíticas y sistemas legados', 'microservicios, micro-frontends', 'migraciones end-to-end', 'IATA', 'framework agéntico propio', 'AI-First']
+    : ['13+ years', 'mission-critical industries', 'polyglot profile', 'monolithic applications and legacy systems', 'microservices, micro-frontends', 'end-to-end migrations', 'IATA', 'my own agentic framework', 'AI-First'];
   const bold = t => { let h = esc(t); KEY.forEach(k => { h = h.replace(esc(k), `<b>${esc(k)}</b>`); }); return h; };
-  const groups = {};
-  d.projects.forEach(p => (groups[p.cat] ||= []).push(p));
+  const featured = m.featuredProjects.map(r => d.projects.find(p => p.repo === r)).filter(Boolean);
 
   document.title = `CV · ${m.name}`;
   document.getElementById('cv').innerHTML = `
@@ -180,7 +184,7 @@
           <span>${svg('pin')}${esc(m.location)}</span>
           <span>${svg('phone')}${esc(m.phone)}</span>
           <a href="mailto:${m.email}">${svg('mail')}${esc(m.email)}</a>
-          <a href="${m.linkedin}">${svg('in')}${esc(m.linkedinLabel)}</a>
+          <a href="${m.linkedin}">${svg('in')}linkedin.com/in/${esc(m.linkedinLabel)}</a>
           <a href="${m.github}">${svg('gh')}github.com/${esc(m.githubUser)}</a>
           <a href="${m.website}">${svg('web')}${esc(m.website.replace('https://', ''))}</a>
         </div>
@@ -192,9 +196,9 @@
       ${h2('user', L.profile)}
       <div class="summary">${d.summary.map(p => `<p>${bold(p)}</p>`).join('')}</div>
 
-      ${h2('code', L.skills)}
-      <div class="skills">
-        ${d.skills.map((s, i) => `<div class="sk ${i === 0 ? 'wide' : ''}"><h3>${esc(s.group)}</h3><div class="chips">${s.items.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>`).join('')}
+      ${h2('bolt', L.hl)}
+      <div class="hls">
+        ${d.highlights.filter(h => h.print !== false).map((h, i) => `<div class="hl"><i>${i + 1}</i><b>${esc(h.title)}</b><span>${esc(h.text)}</span><em>${esc(h.where)}</em></div>`).join('')}
       </div>
 
       ${h2('brief', L.exp)}
@@ -204,8 +208,13 @@
           <div class="job-head"><div class="job-role">${esc(j.role)}</div><div class="date">${fmt(j.start)} – ${j.current ? L.current : fmt(j.end)}</div></div>
           <div class="job-sub"><b>${esc(j.company)}</b> · ${L.client}: ${esc(j.client)} <i>· ${esc(j.location)}</i></div>
           <ul>${j.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-          ${j.stack.length ? `<div class="chips stack">${j.stack.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
+          ${j.stack.length ? `<p class="stack"><b>Stack:</b> ${j.stack.map(esc).join(' · ')}</p>` : ''}
         </div>`).join('')}
+      </div>
+
+      ${h2('code', L.skills)}
+      <div class="skills">
+        ${d.skills.map((s, i) => `<div class="sk ${i === 0 ? 'wide' : ''}"><h3>${esc(s.group)}</h3><p>${s.items.map(esc).join(' · ')}</p></div>`).join('')}
       </div>
 
       ${h2('grad', L.edu)}
@@ -213,19 +222,16 @@
         <div class="card">
           ${d.education.map(e => `<div class="item"><b>${esc(e.degree)}</b><span>${esc(e.school)} · ${e.start} – ${e.end}</span></div>`).join('')}
           ${d.certifications.map(c => `<div class="item"><b>🏅 ${esc(c)}</b></div>`).join('')}
-          <div class="item"><span><b style="display:inline">${L.soft}:</b> ${esc(d.softSkills)}</span></div>
         </div>
         <div class="card">
           <h3>${L.langs}</h3>
-          ${d.languages.map(l => `<div class="lang-row"><b>${esc(l.name)}</b><span>${esc(l.level)}</span></div><div class="bar"><i style="width:${l.pct}%"></i></div>`).join('')}
+          ${d.languages.map(l => `<div class="lang-row"><b>${esc(l.name)}</b><span>${esc(l.level)}</span></div>`).join('')}
         </div>
       </div>
 
       ${h2('bolt', L.oss)}
-      ${Object.entries(groups).map(([k, ps]) => `
-        <div class="pgroup"><h3>${esc(d.projectCats[k])}</h3>
-          <div class="plist">${ps.map(p => `<div><b>${esc(p.name)}</b> — ${esc(p.desc)}</div>`).join('')}</div>
-        </div>`).join('')}
+      <div class="plist">${featured.map(p => `<div><b>${esc(p.name)}</b> — ${esc(p.desc)}</div>`).join('')}</div>
+      <p class="pmore">${L.rest} ${d.projects.length} ${L.restAt} <a href="${m.github}">github.com/${esc(m.githubUser)}</a></p>
 
       <div class="foot">${L.more} <a href="${m.website}">${esc(m.website.replace('https://', ''))}</a> · github.com/${esc(m.githubUser)}</div>
     </div>

@@ -13,7 +13,27 @@
     "website": "https://luiscruzga.github.io",
     "photo": "assets/img/luis.webp",
     "careerStart": "2013-04-01",
-    "photoPrint": "assets/img/luis-round.png"
+    "photoPrint": "assets/img/luis-round.png",
+    "clients": [
+      "LATAM Airlines",
+      "AFP Habitat",
+      "Clínica Las Condes",
+      "WOM",
+      "Telefónica · Movistar",
+      "VTR",
+      "NTT DATA",
+      "Accenture"
+    ],
+    "featuredProjects": [
+      "betel-plus",
+      "lukita",
+      "cultoteca",
+      "wabot",
+      "chat-local-repo",
+      "stable-difussion-js",
+      "offersChile",
+      "smart-mirror"
+    ]
   },
   "es": {
     "title": "Engineering Team Lead · Senior Technical Lead",
@@ -28,7 +48,7 @@
     "tagline": "Lidero equipos que construyen software crítico con flujos 100% agénticos.",
     "availability": "Abierto a nuevas oportunidades",
     "summary": [
-      "Técnico Universitario en Informática (UTFSM) con más de 13 años de experiencia en desarrollo de software, liderazgo técnico y gestión de equipos para industrias críticas (aerolíneas y aeropuertos, telecomunicaciones, salud y previsión/finanzas). Perfil políglota con experiencia real en una amplia variedad de lenguajes y frameworks, tanto backend —Java 7 a 25 (Spring Boot), Node.js (NestJS, Express, Koa, Hono), Python, PHP (Laravel), .NET y PL/SQL— como frontend y mobile —Next.js, React, Angular, AngularJS y React Native/Expo—, sobre bases de datos SQL/NoSQL y entornos Cloud (GCP, AWS y OpenShift).",
+      "Engineering Team Lead y Senior Technical Lead con más de 13 años de experiencia en desarrollo de software, liderazgo técnico y gestión de equipos para industrias críticas (aerolíneas y aeropuertos, telecomunicaciones, salud y previsión/finanzas). Técnico Universitario en Informática (UTFSM), con perfil políglota y experiencia real en una amplia variedad de lenguajes y frameworks, tanto backend —Java 7 a 25 (Spring Boot), Node.js (NestJS, Express, Koa, Hono), Python, PHP (Laravel), .NET y PL/SQL— como frontend y mobile —Next.js, React, Angular, AngularJS y React Native/Expo—, sobre bases de datos SQL/NoSQL y entornos Cloud (GCP, AWS y OpenShift).",
       "He diseñado, mantenido y evolucionado todo tipo de arquitecturas: aplicaciones monolíticas y sistemas legados, microservicios, micro-frontends y APIs REST, liderando migraciones end-to-end —de plataformas legadas a nuevas tecnologías, de monolitos a servicios y de datos entre motores (ETL)— sin afectar la continuidad operativa. Especializado además en la integración de dispositivos físicos aeroportuarios bajo estándares IATA (CUSS 1.x / 2.x y CUPPS) y en metodologías ágiles (Scrum Master certificado).",
       "Lidero equipos con un flujo AI-First e ingeniería agéntica: diseñé un framework agéntico propio que orquesta el ciclo completo de un proyecto conectado vía MCP con Jira, Confluence, Figma y repositorios, con Context Engineering (rules, skills y subagentes) y guardrails con validación humana, para maximizar velocidad de entrega, calidad y trazabilidad."
     ],
@@ -740,7 +760,15 @@
       "terminalHint": "Tip: presiona ⌘K / Ctrl+K para buscar, ` para abrir la terminal… y si conoces el código ↑↑↓↓←→←→BA, pruébalo 🎮",
       "terminalWelcome": "Bienvenido a luis-cli. Escribe 'help' para ver los comandos.",
       "showMore": "Ver todos los proyectos",
-      "showLess": "Ver menos"
+      "showLess": "Ver menos",
+      "highlights": "Logros destacados",
+      "workedWith": "He construido software para",
+      "currently": "Actualmente",
+      "contactCta": "Contactar",
+      "moreOnGithub": "Más en GitHub",
+      "skip": "Saltar intro",
+      "selectedProjects": "Selección · el resto en",
+      "dockRole": "Engineering Team Lead"
     },
     "projectCats": {
       "all": "Todos",
@@ -823,7 +851,41 @@
       "close": "Continuar",
       "hint": "Pulsa ESC para volver",
       "mobileHint": "Tip: toca la foto 7 veces"
-    }
+    },
+    "highlights": [
+      {
+        "title": "Framework agéntico propio",
+        "text": "Diseñé y construí el framework que orquesta el ciclo completo de un proyecto —historias de usuario, documentación, desarrollo y QA E2E— conectado vía MCP con Jira, Confluence y Figma, con validación humana en cada etapa.",
+        "where": "NTT DATA · LATAM Airlines"
+      },
+      {
+        "title": "Célula 100% agéntica",
+        "text": "Lidero la célula de desarrollo de LATAM Airlines con equipos por capas (frontend, backend e integración CUSS), desde la planificación hasta el despliegue.",
+        "where": "NTT DATA · LATAM Airlines",
+        "print": false
+      },
+      {
+        "title": "Kiosco de self check-in bajo IATA CUSS",
+        "text": "Lidero la renovación tecnológica del kiosco de autoatención: migración a un nuevo stack e implementación del estándar IATA CUSS 1.5.",
+        "where": "NTT DATA · LATAM Airlines"
+      },
+      {
+        "title": "Pago de pensiones a microservicios",
+        "text": "Lideré técnicamente la migración del sistema completo de pago de pensiones desde sistemas legados, con tolerancia cero a errores en el cálculo de liquidaciones.",
+        "where": "NTT DATA · AFP Habitat"
+      },
+      {
+        "title": "Migraciones sin detener la operación",
+        "text": "Lideré la migración de los sistemas monolíticos legados de VTR a nuevas plataformas Oracle (análisis, ETL y puesta en marcha) sin afectar la continuidad operativa.",
+        "where": "Accenture · VTR",
+        "print": false
+      },
+      {
+        "title": "Automatización que eliminó los turnos",
+        "text": "Automaticé procesos operativos al punto de eliminar el sistema de turnos del equipo, con monitoreo desde una aplicación móvil.",
+        "where": "Accenture · VTR"
+      }
+    ]
   },
   "en": {
     "title": "Engineering Team Lead · Senior Technical Lead",
@@ -838,7 +900,7 @@
     "tagline": "I lead teams that ship mission-critical software with 100% agentic workflows.",
     "availability": "Open to new opportunities",
     "summary": [
-      "University-level Computer Technician (UTFSM) with 13+ years of experience in software development, technical leadership and team management for mission-critical industries (airlines and airports, telecommunications, healthcare and pension/finance). Polyglot profile with hands-on experience across a wide range of languages and frameworks, both backend —Java 7 to 25 (Spring Boot), Node.js (NestJS, Express, Koa, Hono), Python, PHP (Laravel), .NET and PL/SQL— and frontend/mobile —Next.js, React, Angular, AngularJS and React Native/Expo—, on SQL/NoSQL databases and cloud environments (GCP, AWS and OpenShift).",
+      "Engineering Team Lead and Senior Technical Lead with 13+ years of experience in software development, technical leadership and team management for mission-critical industries (airlines and airports, telecommunications, healthcare and pension/finance). University-level Computer Technician (UTFSM) with a polyglot profile and hands-on experience across a wide range of languages and frameworks, both backend —Java 7 to 25 (Spring Boot), Node.js (NestJS, Express, Koa, Hono), Python, PHP (Laravel), .NET and PL/SQL— and frontend/mobile —Next.js, React, Angular, AngularJS and React Native/Expo—, on SQL/NoSQL databases and cloud environments (GCP, AWS and OpenShift).",
       "I have designed, maintained and evolved every kind of architecture: monolithic applications and legacy systems, microservices, micro-frontends and REST APIs, leading end-to-end migrations —from legacy platforms to new technologies, from monoliths to services, and data between engines (ETL)— without disrupting business continuity. Also specialized in integrating physical airport devices under IATA standards (CUSS 1.x / 2.x and CUPPS) and in agile methodologies (Certified Scrum Master).",
       "I lead teams with an AI-First, agentic engineering workflow: I designed my own agentic framework that orchestrates the full project lifecycle, connected via MCP to Jira, Confluence, Figma and code repositories, with Context Engineering (rules, skills and subagents) and human-in-the-loop guardrails, to maximize delivery speed, quality and traceability."
     ],
@@ -1550,7 +1612,15 @@
       "terminalHint": "Tip: press ⌘K / Ctrl+K to search, ` to open the terminal… and if you know the ↑↑↓↓←→←→BA code, try it 🎮",
       "terminalWelcome": "Welcome to luis-cli. Type 'help' to see available commands.",
       "showMore": "Show all projects",
-      "showLess": "Show less"
+      "showLess": "Show less",
+      "highlights": "Career highlights",
+      "workedWith": "I've built software for",
+      "currently": "Currently",
+      "contactCta": "Get in touch",
+      "moreOnGithub": "More on GitHub",
+      "skip": "Skip intro",
+      "selectedProjects": "Selection · the rest at",
+      "dockRole": "Engineering Team Lead"
     },
     "projectCats": {
       "all": "All",
@@ -1633,6 +1703,40 @@
       "close": "Continue",
       "hint": "Press ESC to go back",
       "mobileHint": "Tip: tap the photo 7 times"
-    }
+    },
+    "highlights": [
+      {
+        "title": "My own agentic framework",
+        "text": "Designed and built the framework that orchestrates the full project lifecycle —user stories, documentation, development and E2E QA— connected via MCP to Jira, Confluence and Figma, with human validation at every stage.",
+        "where": "NTT DATA · LATAM Airlines"
+      },
+      {
+        "title": "A 100% agentic delivery cell",
+        "text": "I lead the LATAM Airlines development cell with teams organized by layer (frontend, backend and CUSS integration), from planning to deployment.",
+        "where": "NTT DATA · LATAM Airlines",
+        "print": false
+      },
+      {
+        "title": "Self check-in kiosk on IATA CUSS",
+        "text": "I lead the technology renewal of the self-service kiosk: migration to a new stack and implementation of the IATA CUSS 1.5 standard.",
+        "where": "NTT DATA · LATAM Airlines"
+      },
+      {
+        "title": "Pension payments to microservices",
+        "text": "Technically led the migration of the full pension payment system away from legacy systems, with zero tolerance for errors in payout calculations.",
+        "where": "NTT DATA · AFP Habitat"
+      },
+      {
+        "title": "Migrations without stopping operations",
+        "text": "Led the migration of VTR's monolithic legacy systems to new Oracle platforms (analysis, ETL and go-live) without disrupting business continuity.",
+        "where": "Accenture · VTR",
+        "print": false
+      },
+      {
+        "title": "Automation that removed on-call shifts",
+        "text": "Automated operational processes to the point of eliminating the team's on-call shift system, with monitoring from a mobile app.",
+        "where": "Accenture · VTR"
+      }
+    ]
   }
 }

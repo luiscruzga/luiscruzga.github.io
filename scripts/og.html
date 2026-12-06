@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Tarjeta para compartir el sitio (LinkedIn, WhatsApp, Slack). 1200×630.
+     Regenerar: ver README → "Imagen para compartir". -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #f3ede2; color: #1d1a16; font-family: "IBM Plex Sans", sans-serif; position: relative; }
+  .frame { position: absolute; inset: 22px; border: 2px solid #1d1a16; }
+  .frame::after { content: ""; position: absolute; left: -2px; bottom: -2px; width: 260px; height: 10px; background: #c4502a; }
+  .text { position: absolute; left: 78px; top: 84px; width: 700px; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; font: 500 19px "IBM Plex Mono", monospace; padding: 7px 16px; border: 1.5px solid #1d1a16; border-radius: 99px; background: #fbf8f2; }
+  .badge i { width: 11px; height: 11px; border-radius: 50%; background: #2f5d4f; }
+  h1 { font: 600 132px/.9 "Fraunces", serif; letter-spacing: -.035em; margin-top: 30px; font-variation-settings: "SOFT" 50, "opsz" 144; }
+  h1 em { font-weight: 400; color: #c4502a; }
+  .role { font: 600 29px "IBM Plex Mono", monospace; margin-top: 30px; }
+  .role::before { content: "— "; color: #c4502a; }
+  .sub { font-size: 25px; line-height: 1.4; color: #6a6257; margin-top: 14px; }
+  .url { position: absolute; left: 78px; bottom: 64px; font: 500 22px "IBM Plex Mono", monospace; }
+  .url b { color: #c4502a; font-weight: 500; }
+  .photo { position: absolute; right: 92px; top: 96px; width: 330px; padding: 14px 14px 62px; background: #fffdf8; border: 1px solid #e3d9c6; box-shadow: 0 30px 50px -30px rgba(60, 40, 20, .6); transform: rotate(3deg); }
+  .photo::before { content: ""; position: absolute; top: -17px; left: 50%; width: 124px; height: 34px; transform: translateX(-50%) rotate(-4deg); background: rgba(217, 163, 58, .65); }
+  .photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; }
+  .photo span { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font: italic 400 22px "Fraunces", serif; color: #3a352e; }
+  .chip { position: absolute; font: 500 17px "IBM Plex Mono", monospace; padding: 7px 13px; border: 1.5px solid #1d1a16; border-radius: 6px; box-shadow: 3px 3px 0 #1d1a16; background: #fbf8f2; }
+  .c1 { right: 398px; top: 128px; transform: rotate(-6deg); background: #e2b35a; }
+  .c2 { right: 52px; top: 330px; transform: rotate(5deg); }
+  .c3 { right: 390px; top: 392px; transform: rotate(3deg); background: #2f5d4f; color: #fff; }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <div class="text">
+    <span class="badge"><i></i>Open to new opportunities</span>
+    <h1>Luis <em><i>Cruz.</i></em></h1>
+    <p class="role">Engineering Team Lead</p>
+    <p class="sub">13+ years · Java · TypeScript · Cloud<br>AI-First &amp; Agentic Engineering · IATA CUSS</p>
+  </div>
+  <p class="url">luiscruzga<b>.github.io</b></p>
+  <div class="photo"><img src="../assets/img/luis.jpg" alt=""><span>Valparaíso, Chile ✶</span></div>
+  <span class="chip c1">CUSS 1.5</span>
+  <span class="chip c2">MCP · Agents</span>
+  <span class="chip c3">Java · Next.js</span>
+</body>
+</html>

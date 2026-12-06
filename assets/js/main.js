@@ -70,15 +70,18 @@ const loaderLines = [
 ];
 async function runLoader(dataPromise) {
   const log = $('#loaderLog'), bar = $('#loaderBar');
-  const fast = sessionStorage.getItem('booted') || reduced;
-  const delay = fast ? 45 : 170;
+  let fast = sessionStorage.getItem('booted') || reduced;
+  const skip = () => { fast = true; };
+  $('#loaderSkip')?.addEventListener('click', skip);
+  addEventListener('keydown', skip, { once: true });
+  addEventListener('pointerdown', skip, { once: true });
   for (let i = 0; i < loaderLines.length; i++) {
     const [txt, cls, suffix] = loaderLines[i];
     const line = document.createElement('div');
     line.innerHTML = suffix ? `${esc(txt)}<span class="${cls}">[${suffix}]</span>` : `<span class="${cls}">${esc(txt)}</span>`;
     log.appendChild(line);
     bar.style.width = `${((i + 1) / loaderLines.length) * 100}%`;
-    await new Promise((r) => setTimeout(r, delay));
+    await new Promise((r) => setTimeout(r, fast ? 20 : 95));
   }
   await dataPromise;
   sessionStorage.setItem('booted', '1');
@@ -104,8 +107,8 @@ const careerYears = () => Math.floor((Date.now() - new Date(DATA.meta.careerStar
 
 /* ---------- Highlight key phrases in summary ---------- */
 const KEY = {
-  es: ['más de 13 años', 'industrias críticas', 'Perfil políglota', 'aplicaciones monolíticas y sistemas legados', 'migraciones end-to-end', 'IATA', 'CUSS 1.x / 2.x', 'CUPPS', 'framework agéntico propio', 'AI-First', 'MCP', 'Scrum Master certificado'],
-  en: ['13+ years', 'mission-critical industries', 'Polyglot profile', 'monolithic applications and legacy systems', 'end-to-end migrations', 'IATA', 'CUSS 1.x / 2.x', 'CUPPS', 'my own agentic framework', 'AI-First', 'MCP', 'Certified Scrum Master'],
+  es: ['más de 13 años', 'industrias críticas', 'perfil políglota', 'aplicaciones monolíticas y sistemas legados', 'migraciones end-to-end', 'IATA', 'CUSS 1.x / 2.x', 'CUPPS', 'framework agéntico propio', 'AI-First', 'MCP', 'Scrum Master certificado'],
+  en: ['13+ years', 'mission-critical industries', 'polyglot profile', 'monolithic applications and legacy systems', 'end-to-end migrations', 'IATA', 'CUSS 1.x / 2.x', 'CUPPS', 'my own agentic framework', 'AI-First', 'MCP', 'Certified Scrum Master'],
 };
 function markKeys(text) {
   let html = esc(text);
@@ -136,7 +139,11 @@ function render() {
   $('#tagline').textContent = D.tagline;
   $('#availability').textContent = D.availability;
   const L = lang.toUpperCase();
-  $('#cvPdf').href = `cv/Luis_Cruz_CV_${L}.pdf`;
+  $('#cvPdf').href = $('#dockCv').href = `cv/Luis_Cruz_CV_${L}.pdf`;
+  const now = D.experience.find((e) => e.current);
+  $('#heroNow').innerHTML = now ? `<i></i>${esc(D.ui.currently)}: <b>${esc(now.role.split(' · ')[0].replace(/\s*\(.*?\)/, ''))}</b> · ${esc(now.company)} → ${esc(now.client)}` : '';
+  const clients = M.clients.map((c) => `<span>${esc(c)}</span>`).join('');
+  $('#clientsRow').innerHTML = clients + clients;
   const socials = `
     <a href="${M.github}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">${icon('github')}</a>
     <a href="${M.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">${icon('linkedin')}</a>
@@ -161,6 +168,14 @@ function render() {
       <div><dt>${esc(D.ui.languages)}</dt><dd>${D.languages.map((l) => esc(l.name)).join(' · ')}</dd></div>
       <div><dt>${lang === 'es' ? 'Intereses' : 'Interests'}</dt><dd class="chips">${D.interests.map((i) => `<span class="chip">${esc(i)}</span>`).join('')}</dd></div>
     </dl>`;
+
+  $('#highlights').innerHTML = D.highlights.map((h, i) => `
+    <article class="hl-card glass reveal spotlight" style="--d:${(i % 3) * 0.08}s">
+      <span class="hl-n">${String(i + 1).padStart(2, '0')}</span>
+      <h4>${esc(h.title)}</h4>
+      <p>${esc(h.text)}</p>
+      <span class="hl-where mono">${esc(h.where)}</span>
+    </article>`).join('');
 
   // framework
   const fw = D.framework;
@@ -196,7 +211,7 @@ function render() {
   $('#skillTabs').innerHTML = `<button class="skill-tab" role="tab" aria-selected="true" data-tab="all">${esc(D.ui.filterAll)}</button>` +
     D.skills.map((s) => `<button class="skill-tab" role="tab" aria-selected="false" data-tab="${s.id}">${icon(s.icon)}${esc(s.group)}</button>`).join('');
   $('#skillGrid').innerHTML = D.skills.map((s, i) => `
-    <div class="skill-card glass reveal spotlight" id="skill-${s.id}" data-group="${s.id}" style="--d:${(i % 3) * 0.08}s">
+    <div class="skill-card glass reveal spotlight" id="skill-${s.id}" data-group="${s.id}" style="--d:${(i % 3) * 0.08}s; view-transition-name: skill-${s.id}">
       <h3><span class="ic">${icon(s.icon)}</span>${esc(s.group)}</h3>
       <div class="chips">${s.items.map((it) => `<button class="chip" data-q="${esc(it)}">${esc(it)}</button>`).join('')}</div>
     </div>`).join('');
@@ -215,7 +230,7 @@ function render() {
   $('#projectGrid').innerHTML = D.projects.map((p, i) => {
     const repo = p.repo ? `${M.github}/${p.repo}` : null;
     return `
-    <article class="project glass reveal spotlight tilt ${i >= 9 ? 'extra' : ''}" id="proj-${i}" data-cat="${p.cat}" style="--d:${(i % 3) * 0.08}s">
+    <article class="project glass reveal spotlight tilt ${i >= 9 ? 'extra' : ''}" id="proj-${i}" data-cat="${p.cat}" style="--d:${(i % 3) * 0.08}s; view-transition-name: proj-${i}">
       <div class="project-top">
         <span class="folder">${icon(CAT_ICON[p.cat] || 'folder')}</span>
         <div class="project-links">
@@ -231,11 +246,11 @@ function render() {
   }).join('');
   $('#moreProjects').textContent = D.ui.showMore;
   $('#projects').classList.remove('expanded');
-  $('#ghChart').src = `https://ghchart.rshah.org/c4502a/${M.githubUser}`;
+  $('#ghMore').href = `${M.github}?tab=repositories`;
 
   // contact & footer
   $('#mailText').textContent = M.email;
-  $('#mailBtn').href = `mailto:${M.email}?subject=${encodeURIComponent(lang === 'es' ? 'Oportunidad laboral' : 'Job opportunity')}`;
+  $('#mailBtn').href = $('#dockMail').href = `mailto:${M.email}?subject=${encodeURIComponent(lang === 'es' ? 'Oportunidad laboral' : 'Job opportunity')}`;
   $('#year').textContent = new Date().getFullYear();
   $('#terminalHint').textContent = D.ui.terminalHint.replace('⌘K', isMac ? '⌘K' : 'Ctrl+K').replace(' / Ctrl+K', isMac ? '' : '');
   $('#kbdHint').textContent = isMac ? '⌘K' : 'Ctrl K';
@@ -311,7 +326,7 @@ function bindDynamic() {
   // project tabs
   $$('[data-ptab]').forEach((tab) => tab.addEventListener('click', () => selectProjectTab(tab.dataset.ptab)));
   // skill tabs
-  $$('.skill-tab').forEach((tab) => tab.addEventListener('click', () => selectSkillTab(tab.dataset.tab)));
+  $$('[data-tab]').forEach((tab) => tab.addEventListener('click', () => selectSkillTab(tab.dataset.tab)));
   // spotlight
   $$('.spotlight').forEach((el) => el.addEventListener('pointermove', (e) => {
     const r = el.getBoundingClientRect();
@@ -330,14 +345,24 @@ function bindDynamic() {
     });
   }
 }
+// Los filtros reordenan las tarjetas con View Transitions (cada tarjeta tiene su view-transition-name)
+const morph = (fn) => {
+  if (!document.startViewTransition || reduced) return fn();
+  const t = document.startViewTransition(fn);
+  t.ready.catch(() => {}); t.finished.catch(() => {}); // una transición interrumpida por otra no es un error
+};
 function selectProjectTab(id) {
-  $$('[data-ptab]').forEach((t) => t.setAttribute('aria-selected', t.dataset.ptab === id));
-  $$('.project').forEach((c) => { c.classList.toggle('hide', id !== 'all' && c.dataset.cat !== id); c.classList.add('in'); });
-  $('#projects').classList.toggle('filtered', id !== 'all');
+  morph(() => {
+    $$('[data-ptab]').forEach((t) => t.setAttribute('aria-selected', t.dataset.ptab === id));
+    $$('.project').forEach((c) => { c.classList.toggle('hide', id !== 'all' && c.dataset.cat !== id); c.classList.add('in'); });
+    $('#projects').classList.toggle('filtered', id !== 'all');
+  });
 }
 function selectSkillTab(id) {
-  $$('.skill-tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === id));
-  $$('.skill-card').forEach((c) => c.classList.toggle('hide', id !== 'all' && c.dataset.group !== id));
+  morph(() => {
+    $$('[data-tab]').forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === id));
+    $$('.skill-card').forEach((c) => { c.classList.toggle('hide', id !== 'all' && c.dataset.group !== id); c.classList.add('in'); });
+  });
 }
 
 /* ---------- GitHub stars (cached 6h) ---------- */
@@ -552,13 +577,13 @@ async function copyEmail() { try { await navigator.clipboard.writeText(DATA.meta
 function toggleTheme() {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   const apply = () => { document.documentElement.dataset.theme = next; localStorage.setItem('theme', next); };
-  if (document.startViewTransition && !reduced) document.startViewTransition(apply); else apply();
+  morph(apply);
 }
 function setLang(l) {
   lang = l; localStorage.setItem('lang', l);
   const url = new URL(location); url.searchParams.set('lang', l); history.replaceState(null, '', url);
   const apply = () => { render(); $$('.reveal').forEach((el) => el.classList.add('in')); $$('[data-count]').forEach(countUp); };
-  if (document.startViewTransition && !reduced) document.startViewTransition(apply); else apply();
+  morph(apply);
 }
 
 /* ---------- Confetti ---------- */
@@ -587,9 +612,12 @@ function bindGlobal() {
   $('#navLinks').addEventListener('click', (e) => { if (e.target.closest('a')) $('#navLinks').classList.remove('open'); });
   $('#copyBtn').addEventListener('click', copyEmail);
   $('#moreProjects').addEventListener('click', () => {
-    const s = $('#projects'), on = s.classList.toggle('expanded');
-    $$('.project.extra').forEach((c) => c.classList.add('in'));
-    $('#moreProjects').textContent = on ? D.ui.showLess : D.ui.showMore;
+    const s = $('#projects'), on = !s.classList.contains('expanded');
+    morph(() => {
+      s.classList.toggle('expanded', on);
+      $$('.project.extra').forEach((c) => c.classList.add('in'));
+      $('#moreProjects').textContent = on ? D.ui.showLess : D.ui.showMore;
+    });
     if (!on) s.scrollIntoView({ behavior: 'smooth' });
   });
   $('#paletteInput').addEventListener('input', renderPalette);
@@ -632,6 +660,13 @@ function bindGlobal() {
     let current = '';
     $$('[data-section]').forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = s.id; });
     $$('[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === current));
+    // dock de contacto: visible entre el hero y la sección de contacto
+    const dock = $('#dock'), cTop = $('#contact').getBoundingClientRect().top;
+    const showDock = y > innerHeight * 0.8 && cTop > innerHeight * 0.75;
+    dock.classList.toggle('show', showDock);
+    dock.setAttribute('aria-hidden', !showDock);
+    dock.inert = !showDock;
+    document.body.classList.toggle('dock-on', showDock);
     const tl = $('#timeline'), fill = $('.tl-fill');
     if (tl && fill) {
       const r = tl.getBoundingClientRect();
@@ -683,4 +718,5 @@ dataPromise.then(() => {
   console.error(e);
   $('#loader')?.classList.add('done');
   document.body.classList.remove('loading');
+  document.body.classList.add('ready');
 });

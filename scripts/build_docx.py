@@ -37,11 +37,13 @@ LABELS = {
                edu="Formación, certificaciones e idiomas", oss="Open source y proyectos personales",
                certs="Certificaciones", langs="Idiomas", soft="Competencias clave", present="Presente",
                client="Cliente", current="ACTUAL", more="Versión interactiva con buscador en",
+               hl="Logros destacados", rest="Selección de {n} proyectos públicos; el resto en",
                months="Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic".split()),
     "en": dict(profile="Professional profile", skills="Technical skills", exp="Professional experience",
                edu="Education, certifications & languages", oss="Open source & side projects",
                certs="Certifications", langs="Languages", soft="Key skills", present="Present",
                client="Client", current="CURRENT", more="Interactive, searchable version at",
+               hl="Career highlights", rest="A selection of {n} public projects; the rest at",
                months="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()),
 }
 
@@ -59,6 +61,17 @@ def run(p, text, bold=False, italic=False, color=INK, size=10, font=FONT):
     r.bold, r.italic = bold, italic
     r.font.size, r.font.color.rgb, r.font.name = Pt(size), color, font
     r._element.rPr.rFonts.set(qn("w:eastAsia"), font)
+    return r
+
+
+def link(p, text, url, color=INDIGO, size=8.5, font=FONT):
+    """Hipervínculo real (clicable en Word y reconocible por los ATS)."""
+    r_id = p.part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True)
+    h = OxmlElement("w:hyperlink")
+    h.set(qn("r:id"), r_id)
+    r = run(p, text, color=color, size=size, font=font)
+    h.append(r._element)
+    p._p.append(h)
     return r
 
 
@@ -137,9 +150,14 @@ def header(doc, m, d):
     tech = " · ".join(x.strip() for x in d["headline"].split("|")[2:])
     run(p, tech, color=MUTED, size=8.5)
     p = b.add_paragraph(); spacing(p, after=1)
-    run(p, f'{m["location"]}   ·   {m["phone"]}   ·   {m["email"]}', color=INK, size=8.5)
+    run(p, f'{m["location"]}   ·   {m["phone"]}   ·   ', color=INK, size=8.5)
+    link(p, m["email"], f'mailto:{m["email"]}', color=INK)
     p = b.add_paragraph(); spacing(p, after=0)
-    run(p, f'in/{m["linkedinLabel"]}   ·   github.com/{m["githubUser"]}   ·   {m["website"].replace("https://", "")}', color=INDIGO, size=8.5)
+    link(p, f'linkedin.com/in/{m["linkedinLabel"]}', m["linkedin"])
+    run(p, "   ·   ", color=MUTED, size=8.5)
+    link(p, f'github.com/{m["githubUser"]}', m["github"])
+    run(p, "   ·   ", color=MUTED, size=8.5)
+    link(p, m["website"].replace("https://", ""), m["website"])
 
     # gradient-like accent strip
     s = doc.add_table(rows=1, cols=3)
@@ -215,8 +233,9 @@ def build(lang):
         p = doc.add_paragraph(); spacing(p, after=4, line=1.15)
         run(p, para, size=10)
 
-    heading(doc, L["skills"])
-    skills_table(doc, d["skills"])
+    heading(doc, L["hl"])
+    for h in d["highlights"]:
+        bullet(doc, [(h["title"] + ". ", dict(bold=True)), (h["text"], {}), (f'  ({h["where"]})', dict(color=MUTED, italic=True, size=8.8))], size=9.8)
 
     heading(doc, L["exp"])
     tab = Cm(PAGE_W - 2 * MARGIN)
@@ -241,6 +260,9 @@ def build(lang):
             run(p, "Stack: ", bold=True, color=VIOLET, size=8.8)
             run(p, " · ".join(j["stack"]), italic=True, color=MUTED, size=8.8)
 
+    heading(doc, L["skills"])
+    skills_table(doc, d["skills"])
+
     heading(doc, L["edu"])
     for e in d["education"]:
         bullet(doc, [(e["degree"], dict(bold=True)), (f' – {e["school"]}, {e["location"]} · {e["start"]} – {e["end"]}', dict(color=MUTED))])
@@ -249,18 +271,19 @@ def build(lang):
     bullet(doc, [(L["soft"] + ": ", dict(bold=True)), (d["softSkills"], {})])
 
     heading(doc, L["oss"])
-    groups = {}
-    for pr in d["projects"]:
-        groups.setdefault(pr["cat"], []).append(pr)
-    for cat, items in groups.items():
-        p = doc.add_paragraph(); spacing(p, before=4, after=1); keep_next(p)
-        run(p, d["projectCats"][cat], bold=True, italic=True, color=CYAN, size=10.5, font=SERIF)
-        for pr in items:
+    by_repo = {pr.get("repo"): pr for pr in d["projects"]}
+    for repo in m["featuredProjects"]:
+        pr = by_repo.get(repo)
+        if pr:
             bullet(doc, [(pr["name"], dict(bold=True)), (" — " + pr["desc"], dict(color=MUTED))], size=9, after=1)
+    p = doc.add_paragraph(); spacing(p, before=3, after=0)
+    run(p, L["rest"].format(n=len(d["projects"])) + " ", color=MUTED, size=8.8)
+    link(p, f'github.com/{m["githubUser"]}', m["github"], size=8.8)
 
     p = doc.add_paragraph(); spacing(p, before=10, after=0)
     para_border(p, side="top", color="E2D8C6", size=6, space=4)
-    run(p, f'{L["more"]} {m["website"].replace("https://", "")}', color=MUTED, size=8.5)
+    run(p, f'{L["more"]} ', color=MUTED, size=8.5)
+    link(p, m["website"].replace("https://", ""), m["website"])
     p.alignment = 1
 
     out = ROOT / "cv" / f"Luis_Cruz_CV_{lang.upper()}.docx"
