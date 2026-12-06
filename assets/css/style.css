@@ -510,3 +510,30 @@ body.kg-glitch main, body.kg-glitch .nav { animation: kgGlitch .65s steps(2) bot
   .kg-xp-bar { margin: 0 auto; width: 70vw; }
   .kg-achv { top: 10px; }
 }
+
+/* =========================================================
+   Fondo interactivo: campo de tinta, luz de lámpara, cursor-anillo
+   ========================================================= */
+#inkField { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+#lamp {
+  position: fixed; top: 0; left: 0; z-index: 0; width: 640px; height: 640px; margin: -320px 0 0 -320px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(232, 180, 90, .22), rgba(232, 180, 90, .07) 40%, transparent 68%); opacity: 0; transition: opacity .5s;
+}
+[data-theme="dark"] #lamp { background: radial-gradient(circle, rgba(229, 119, 79, .13), rgba(226, 179, 90, .05) 40%, transparent 68%); }
+#ringCursor {
+  position: fixed; top: 0; left: 0; z-index: 990; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none;
+  border: 1.5px solid var(--accent); opacity: 0; transition: opacity .3s, width .25s, height .25s, margin .25s, background .25s, border-color .25s;
+}
+#dotCursor { display: none; }
+.cursor-on #lamp { opacity: 1; }
+.cursor-on #ringCursor { opacity: .9; }
+.cursor-hot #ringCursor { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: transparent; }
+.cursor-down #ringCursor { width: 24px; height: 24px; margin: -12px 0 0 -12px; background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.spotlight { overflow: hidden; isolation: isolate; }
+.spotlight::before {
+  content: ""; display: block; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; pointer-events: none;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent-3) 20%, transparent), transparent 55%);
+}
+.spotlight:hover::before { opacity: 1; }
+.about-card.spotlight, .contact-card.spotlight { overflow: visible; }
+@media print { #inkField, #lamp, #ringCursor { display: none !important; } }

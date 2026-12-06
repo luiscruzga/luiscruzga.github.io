@@ -1,4 +1,5 @@
 import { launchKonami } from './konami.js';
+import { inkField, cursorFx } from './background.js';
 
 /* =========================================================
    luiscruzga.github.io — lógica del sitio
@@ -674,6 +675,8 @@ runLoader(dataPromise);
 dataPromise.then(() => {
   render();
   bindGlobal();
+  inkField();
+  cursorFx();
   console.log('%c👋 Hola reclutador/a curioso/a!', 'font-size:18px;font-weight:800;color:#c4502a');
   console.log('%cPresiona ` para abrir la terminal o ⌘K para buscar. Escríbeme: ' + DATA.meta.email, 'color:#2f5d4f');
 }).catch((e) => {
