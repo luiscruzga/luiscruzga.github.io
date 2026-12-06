@@ -625,3 +625,5 @@ body.kg-glitch main, body.kg-glitch .nav { animation: kgGlitch .65s steps(2) bot
   .hero-text > :not(.hero-name), .hero-visual, .hero .stats { opacity: 1; transform: none; }
 }
 @media print { .dock, .clients { display: none !important; } }
+.toast { width: max-content; max-width: calc(100vw - 32px); text-align: center; }
+.contact-actions .btn svg { width: 18px; height: 18px; }

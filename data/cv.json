@@ -738,7 +738,7 @@
       "downloadCv": "Descargar CV",
       "downloadDocx": "CV en Word",
       "copyEmail": "Copiar email",
-      "copied": "¡Email copiado!",
+      "copied": "¡Email copiado! Pégalo en tu correo",
       "present": "Presente",
       "current": "Actual",
       "client": "Cliente",
@@ -768,7 +768,10 @@
       "moreOnGithub": "Más en GitHub",
       "skip": "Saltar intro",
       "selectedProjects": "Selección · el resto en",
-      "dockRole": "Engineering Team Lead"
+      "dockRole": "Engineering Team Lead",
+      "writeGmail": "Escribir en Gmail",
+      "linkedinMsg": "Mensaje por LinkedIn",
+      "clickToCopy": "Clic para copiar"
     },
     "projectCats": {
       "all": "Todos",
@@ -1590,7 +1593,7 @@
       "downloadCv": "Download CV",
       "downloadDocx": "Word CV",
       "copyEmail": "Copy email",
-      "copied": "Email copied!",
+      "copied": "Email copied! Paste it into your mail app",
       "present": "Present",
       "current": "Current",
       "client": "Client",
@@ -1620,7 +1623,10 @@
       "moreOnGithub": "More on GitHub",
       "skip": "Skip intro",
       "selectedProjects": "Selection · the rest at",
-      "dockRole": "Engineering Team Lead"
+      "dockRole": "Engineering Team Lead",
+      "writeGmail": "Write in Gmail",
+      "linkedinMsg": "Message on LinkedIn",
+      "clickToCopy": "Click to copy"
     },
     "projectCats": {
       "all": "All",

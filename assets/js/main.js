@@ -147,7 +147,7 @@ function render() {
   const socials = `
     <a href="${M.github}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">${icon('github')}</a>
     <a href="${M.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">${icon('linkedin')}</a>
-    <a href="mailto:${M.email}" aria-label="Email" title="${esc(M.email)}">${icon('mail')}</a>`;
+    <a href="mailto:${M.email}" data-copy-email aria-label="Email" title="${esc(M.email)} · ${esc(D.ui.clickToCopy)}">${icon('mail')}</a>`;
   $('#socials').innerHTML = socials;
   $('#socials2').innerHTML = socials;
 
@@ -250,7 +250,12 @@ function render() {
 
   // contact & footer
   $('#mailText').textContent = M.email;
-  $('#mailBtn').href = $('#dockMail').href = `mailto:${M.email}?subject=${encodeURIComponent(lang === 'es' ? 'Oportunidad laboral' : 'Job opportunity')}`;
+  // mailto no es confiable (sin cliente de correo abre una pestaña en blanco): el email se copia y Gmail/LinkedIn abren en la web
+  const subject = encodeURIComponent(lang === 'es' ? 'Oportunidad laboral' : 'Job opportunity');
+  $('#mailBtn').href = `mailto:${M.email}?subject=${subject}`;
+  $('#mailBtn').title = D.ui.clickToCopy;
+  $('#gmailBtn').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(M.email)}&su=${subject}`;
+  $('#liBtn').href = M.linkedin;
   $('#year').textContent = new Date().getFullYear();
   $('#terminalHint').textContent = D.ui.terminalHint.replace('⌘K', isMac ? '⌘K' : 'Ctrl+K').replace(' / Ctrl+K', isMac ? '' : '');
   $('#kbdHint').textContent = isMac ? '⌘K' : 'Ctrl K';
@@ -573,7 +578,7 @@ function runCmd(raw) {
 
 /* ---------- Misc actions ---------- */
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
-async function copyEmail() { try { await navigator.clipboard.writeText(DATA.meta.email); toast(D.ui.copied); } catch { location.href = `mailto:${DATA.meta.email}`; } }
+async function copyEmail() { try { await navigator.clipboard.writeText(DATA.meta.email); toast(D.ui.copied); } catch { toast(DATA.meta.email); } }
 function toggleTheme() {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   const apply = () => { document.documentElement.dataset.theme = next; localStorage.setItem('theme', next); };
@@ -610,7 +615,7 @@ function bindGlobal() {
   $('#langBtn').addEventListener('click', () => setLang(lang === 'es' ? 'en' : 'es'));
   $('#menuBtn').addEventListener('click', () => $('#navLinks').classList.toggle('open'));
   $('#navLinks').addEventListener('click', (e) => { if (e.target.closest('a')) $('#navLinks').classList.remove('open'); });
-  $('#copyBtn').addEventListener('click', copyEmail);
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-copy-email]')) { e.preventDefault(); copyEmail(); } });
   $('#moreProjects').addEventListener('click', () => {
     const s = $('#projects'), on = !s.classList.contains('expanded');
     morph(() => {

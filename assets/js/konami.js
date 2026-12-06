@@ -172,7 +172,7 @@ export async function launchKonami({ DATA, D, lang, years, toast }) {
       </section>
       <div class="kg-actions">
         <button class="kg-btn primary" data-act="copy">📋 ${esc(K.copyPitch)}</button>
-        <a class="kg-btn" data-act="invite" href="mailto:${M.email}?subject=${encodeURIComponent(K.inviteSubject)}&body=${encodeURIComponent(K.inviteBody)}">✉️ ${esc(K.invite)}</a>
+        <a class="kg-btn" data-act="invite" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(M.email)}&su=${encodeURIComponent(K.inviteSubject)}&body=${encodeURIComponent(K.inviteBody)}">✉️ ${esc(K.invite)}</a>
         <a class="kg-btn" href="cv/Luis_Cruz_CV_${lang.toUpperCase()}.pdf" download>📄 ${esc(K.download)}</a>
         <a class="kg-btn" href="${M.linkedin}" target="_blank" rel="noopener">in LinkedIn</a>
       </div>
