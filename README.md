@@ -39,6 +39,6 @@ python3 scripts/build_docx.py
 - Pipeline animado del framework agéntico
 - Estrellas de GitHub en vivo y gráfico de contribuciones
 - SEO (Open Graph, JSON-LD `Person`), `prefers-reduced-motion`, responsive, estilos de impresión
-- Easter egg: código Konami 🎮
+- Easter egg “Modo reclutador”: código Konami (↑↑↓↓←→←→BA), comando `konami` en la terminal o tocar la foto 7 veces en móvil. Glitch, salto al hiperespacio, sonido 8-bit y ficha RPG con resumen copiable para ATS, invitación a entrevista y CV. Textos editables en `data/cv.json → konami`
 
 Hecho a mano con HTML, CSS y JavaScript vanilla — sin build, sin dependencias.

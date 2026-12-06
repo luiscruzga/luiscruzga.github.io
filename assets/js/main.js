@@ -1,3 +1,5 @@
+import { launchKonami } from './konami.js';
+
 /* =========================================================
    luiscruzga.github.io — lógica del sitio
    Todo el contenido vive en /data/cv.json (ES y EN)
@@ -367,6 +369,7 @@ function buildIndex() {
     { icon: 'globe', title: es ? 'Switch to English' : 'Cambiar a Español', sub: 'ES / EN', run: () => setLang(es ? 'en' : 'es') },
     { icon: 'sun', title: es ? 'Cambiar tema claro / oscuro' : 'Toggle light / dark theme', sub: 'Theme', run: toggleTheme },
     { icon: 'terminal', title: es ? 'Abrir terminal' : 'Open terminal', sub: 'luis-cli', run: openTerminal },
+    { icon: 'sparkles', title: es ? 'Modo reclutador (secreto)' : 'Recruiter mode (secret)', sub: '↑ ↑ ↓ ↓ ← → ← → B A', run: () => setTimeout(secret, 150) },
     { icon: 'copy', title: es ? 'Copiar email' : 'Copy email', sub: M.email, run: copyEmail },
     { icon: 'github', title: 'GitHub', sub: M.github, run: () => window.open(M.github, '_blank') },
     { icon: 'linkedin', title: 'LinkedIn', sub: M.linkedin, run: () => window.open(M.linkedin, '_blank') },
@@ -512,7 +515,7 @@ const CMDS = {
 <span class="c">search</span> q   ${lang === 'es' ? 'buscar en el sitio' : 'search the site'}
 <span class="c">cv</span>         ${lang === 'es' ? 'descargar CV' : 'download CV'}
 <span class="c">lang</span> | <span class="c">theme</span> | <span class="c">clear</span> | <span class="c">exit</span>
-<span class="m"># psst… sudo hire-luis</span>`,
+<span class="m"># psst… sudo hire-luis · konami</span>`,
   whoami: () => `<span class="g">${esc(DATA.meta.name)}</span>\n${esc(D.title)}\n${esc(D.tagline)}`,
   about: () => CMDS.whoami(),
   experience: () => D.experience.map((j) => `<span class="c">${fmtDate(j.start)} → ${fmtDate(j.end)}</span>  ${esc(j.role)} <span class="m">@ ${esc(j.company)} (${esc(j.client)})</span>`).join('\n'),
@@ -527,9 +530,11 @@ const CMDS = {
   date: () => new Date().toString(),
   clear: () => { $('#termBody').innerHTML = ''; return null; },
   exit: () => { $('#terminal').hidden = true; return null; },
-  'sudo': (a) => a[0] === 'hire-luis' ? (confetti(), `<span class="g">✔ ${lang === 'es' ? '¡Excelente decisión! Escríbeme a' : 'Great choice! Reach me at'} ${esc(DATA.meta.email)} 🚀</span>`) : 'sudo: permission denied 😅',
+  'sudo': (a) => a[0] === 'hire-luis' ? (setTimeout(secret, 900), `<span class="g">✔ ${lang === 'es' ? '¡Excelente decisión! Escríbeme a' : 'Great choice! Reach me at'} ${esc(DATA.meta.email)} 🚀</span>`) : 'sudo: permission denied 😅',
   search: (a) => { openPalette(a.join(' ')); return null; },
   echo: (a) => esc(a.join(' ')),
+  konami: () => { $('#terminal').hidden = true; secret(); return null; },
+  'hire-luis': () => { $('#terminal').hidden = true; secret(); return null; },
 };
 function runCmd(raw) {
   const [cmd, ...args] = raw.trim().split(/\s+/);
@@ -556,6 +561,8 @@ function setLang(l) {
 }
 
 /* ---------- Confetti ---------- */
+function secret() { launchKonami({ DATA, D, lang, years: careerYears(), toast }); }
+
 function confetti() {
   const c = $('#confetti'), ctx = c.getContext('2d');
   c.width = innerWidth; c.height = innerHeight;
@@ -641,8 +648,9 @@ function bindGlobal() {
     if (typing) return;
     if (e.key === '/') { e.preventDefault(); openPalette(); return; }
     if (e.key === '`' || e.key === 'º') { e.preventDefault(); $('#terminal').hidden ? openTerminal() : ($('#terminal').hidden = true); return; }
-    kIdx = e.key === konami[kIdx] ? kIdx + 1 : (e.key === konami[0] ? 1 : 0);
-    if (kIdx === konami.length) { kIdx = 0; confetti(); toast('🎮 Konami!'); }
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    kIdx = key === konami[kIdx] ? kIdx + 1 : (key === konami[0] ? 1 : 0);
+    if (kIdx === konami.length) { kIdx = 0; secret(); }
   });
 
   // scroll: progress, nav state, active link, timeline fill
@@ -680,6 +688,13 @@ function bindGlobal() {
     });
   }
 
+  // secret: tap the avatar 7 times (mobile-friendly)
+  let taps = 0, tapT;
+  $('#avatar').addEventListener('click', () => {
+    taps++; clearTimeout(tapT); tapT = setTimeout(() => { taps = 0; }, 1500);
+    if (taps >= 3 && taps < 7) toast('🎮 ' + '●'.repeat(taps) + '○'.repeat(7 - taps));
+    if (taps >= 7) { taps = 0; secret(); }
+  });
   // avatar parallax
   const av = $('.avatar-wrap');
   if (av && !reduced) addEventListener('pointermove', (e) => {

@@ -737,7 +737,7 @@
       "months": "meses",
       "months1": "mes",
       "scrollHint": "scroll",
-      "terminalHint": "Tip: presiona ⌘K / Ctrl+K para buscar o ` para abrir la terminal",
+      "terminalHint": "Tip: presiona ⌘K / Ctrl+K para buscar, ` para abrir la terminal… y si conoces el código ↑↑↓↓←→←→BA, pruébalo 🎮",
       "terminalWelcome": "Bienvenido a luis-cli. Escribe 'help' para ver los comandos.",
       "showMore": "Ver todos los proyectos",
       "showLess": "Ver menos"
@@ -748,6 +748,81 @@
       "ai": "IA",
       "auto": "Bots y automatización",
       "other": "Otros"
+    },
+    "konami": {
+      "accepted": "CÓDIGO ACEPTADO",
+      "warp": "Saltando al modo reclutador…",
+      "achievement": "Logro desbloqueado",
+      "achievementName": "Modo reclutador",
+      "achievementDesc": "Encontraste el código secreto. Aquí tienes todo lo que necesitas en una sola pantalla.",
+      "playerClass": "Engineering Team Lead · Clase: Arquitecto Agéntico",
+      "level": "NIVEL",
+      "xp": "XP al próximo nivel",
+      "statsTitle": "Atributos",
+      "stats": [
+        {
+          "name": "Liderazgo técnico",
+          "value": 95
+        },
+        {
+          "name": "IA y agentes",
+          "value": 95
+        },
+        {
+          "name": "Backend (Java · Node)",
+          "value": 92
+        },
+        {
+          "name": "Arquitectura y migraciones",
+          "value": 92
+        },
+        {
+          "name": "Frontend y mobile",
+          "value": 85
+        },
+        {
+          "name": "IATA CUSS / CUPPS",
+          "value": 85
+        }
+      ],
+      "abilitiesTitle": "Habilidades especiales",
+      "abilities": [
+        "Framework agéntico propio (MCP)",
+        "Migración de legados sin downtime",
+        "Integración de hardware IATA",
+        "Políglota: Java 7 → 25, TS, Python, PHP",
+        "Scrum Master"
+      ],
+      "questsTitle": "Misiones completadas",
+      "quests": [
+        {
+          "label": "Años en producción",
+          "auto": "years"
+        },
+        {
+          "label": "Empresas y clientes",
+          "value": "9"
+        },
+        {
+          "label": "Industrias críticas",
+          "value": "4"
+        },
+        {
+          "label": "Proyectos open source",
+          "auto": "repos"
+        }
+      ],
+      "pitchTitle": "Resumen listo para pegar en tu ATS",
+      "pitch": "Luis Cruz — Engineering Team Lead / Senior Technical Lead (NTT DATA · cliente LATAM Airlines). {years}+ años construyendo software crítico para aerolíneas, telecomunicaciones, salud y finanzas. Lidera equipos con flujos 100% agénticos usando un framework propio conectado vía MCP a Jira, Confluence y Figma. Perfil políglota: Java 7–25 / Spring Boot, Node.js / NestJS, Next.js / React / Angular, Python, GCP y AWS. Experiencia en monolitos, microservicios y migraciones de sistemas legados, además de integración de dispositivos aeroportuarios bajo IATA CUSS / CUPPS. Scrum Master certificado. {location} · {email} · {linkedin} · {website}",
+      "copyPitch": "Copiar resumen",
+      "pitchCopied": "Resumen copiado ✔",
+      "invite": "Invitar a entrevista",
+      "inviteSubject": "Invitación a entrevista — Engineering Team Lead",
+      "inviteBody": "Hola Luis,\n\nVi tu CV en luiscruzga.github.io y me gustaría conversar contigo sobre una oportunidad.\n\nEmpresa:\nRol:\nModalidad:\nDisponibilidad para una llamada:\n\nSaludos,",
+      "download": "Descargar CV",
+      "close": "Continuar",
+      "hint": "Pulsa ESC para volver",
+      "mobileHint": "Tip: toca la foto 7 veces"
     }
   },
   "en": {
@@ -1472,7 +1547,7 @@
       "months": "mos",
       "months1": "mo",
       "scrollHint": "scroll",
-      "terminalHint": "Tip: press ⌘K / Ctrl+K to search or ` to open the terminal",
+      "terminalHint": "Tip: press ⌘K / Ctrl+K to search, ` to open the terminal… and if you know the ↑↑↓↓←→←→BA code, try it 🎮",
       "terminalWelcome": "Welcome to luis-cli. Type 'help' to see available commands.",
       "showMore": "Show all projects",
       "showLess": "Show less"
@@ -1483,6 +1558,81 @@
       "ai": "AI",
       "auto": "Bots & automation",
       "other": "Other"
+    },
+    "konami": {
+      "accepted": "CODE ACCEPTED",
+      "warp": "Warping into recruiter mode…",
+      "achievement": "Achievement unlocked",
+      "achievementName": "Recruiter mode",
+      "achievementDesc": "You found the secret code. Here is everything you need on a single screen.",
+      "playerClass": "Engineering Team Lead · Class: Agentic Architect",
+      "level": "LEVEL",
+      "xp": "XP to next level",
+      "statsTitle": "Attributes",
+      "stats": [
+        {
+          "name": "Technical leadership",
+          "value": 95
+        },
+        {
+          "name": "AI & agents",
+          "value": 95
+        },
+        {
+          "name": "Backend (Java · Node)",
+          "value": 92
+        },
+        {
+          "name": "Architecture & migrations",
+          "value": 92
+        },
+        {
+          "name": "Frontend & mobile",
+          "value": 85
+        },
+        {
+          "name": "IATA CUSS / CUPPS",
+          "value": 85
+        }
+      ],
+      "abilitiesTitle": "Special abilities",
+      "abilities": [
+        "Own agentic framework (MCP)",
+        "Zero-downtime legacy migrations",
+        "IATA hardware integration",
+        "Polyglot: Java 7 → 25, TS, Python, PHP",
+        "Scrum Master"
+      ],
+      "questsTitle": "Quests completed",
+      "quests": [
+        {
+          "label": "Years in production",
+          "auto": "years"
+        },
+        {
+          "label": "Companies & clients",
+          "value": "9"
+        },
+        {
+          "label": "Critical industries",
+          "value": "4"
+        },
+        {
+          "label": "Open source projects",
+          "auto": "repos"
+        }
+      ],
+      "pitchTitle": "Summary ready to paste into your ATS",
+      "pitch": "Luis Cruz — Engineering Team Lead / Senior Technical Lead (NTT DATA · client LATAM Airlines). {years}+ years building mission-critical software for airlines, telecom, healthcare and finance. Leads teams with 100% agentic workflows using his own framework connected via MCP to Jira, Confluence and Figma. Polyglot: Java 7–25 / Spring Boot, Node.js / NestJS, Next.js / React / Angular, Python, GCP and AWS. Experience with monoliths, microservices and legacy system migrations, plus airport device integration under IATA CUSS / CUPPS. Certified Scrum Master. {location} · {email} · {linkedin} · {website}",
+      "copyPitch": "Copy summary",
+      "pitchCopied": "Summary copied ✔",
+      "invite": "Invite to interview",
+      "inviteSubject": "Interview invitation — Engineering Team Lead",
+      "inviteBody": "Hi Luis,\n\nI saw your CV at luiscruzga.github.io and I'd like to talk to you about an opportunity.\n\nCompany:\nRole:\nWork model:\nAvailability for a call:\n\nBest regards,",
+      "download": "Download CV",
+      "close": "Continue",
+      "hint": "Press ESC to go back",
+      "mobileHint": "Tip: tap the photo 7 times"
     }
   }
 }
