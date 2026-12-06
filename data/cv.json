@@ -28,7 +28,7 @@
     "tagline": "Lidero equipos que construyen software crítico con flujos 100% agénticos.",
     "availability": "Abierto a nuevas oportunidades",
     "summary": [
-      "Técnico Universitario en Informática (UTFSM) con más de 13 años de experiencia en desarrollo de software, liderazgo técnico y gestión de equipos para industrias críticas (aerolíneas y aeropuertos, telecomunicaciones, salud y previsión/finanzas). Perfil políglota con experiencia real en una amplia variedad de lenguajes y frameworks, tanto backend —Java (Spring Boot), Node.js (NestJS, Express, Koa, Hono), Python, PHP (Laravel), .NET y PL/SQL— como frontend y mobile —Next.js, React, Angular, AngularJS y React Native/Expo—, sobre bases de datos SQL/NoSQL y entornos Cloud (GCP, AWS y OpenShift).",
+      "Técnico Universitario en Informática (UTFSM) con más de 13 años de experiencia en desarrollo de software, liderazgo técnico y gestión de equipos para industrias críticas (aerolíneas y aeropuertos, telecomunicaciones, salud y previsión/finanzas). Perfil políglota con experiencia real en una amplia variedad de lenguajes y frameworks, tanto backend —Java 7 a 25 (Spring Boot), Node.js (NestJS, Express, Koa, Hono), Python, PHP (Laravel), .NET y PL/SQL— como frontend y mobile —Next.js, React, Angular, AngularJS y React Native/Expo—, sobre bases de datos SQL/NoSQL y entornos Cloud (GCP, AWS y OpenShift).",
       "He diseñado, mantenido y evolucionado todo tipo de arquitecturas: aplicaciones monolíticas y sistemas legados, microservicios, micro-frontends y APIs REST, liderando migraciones end-to-end —de plataformas legadas a nuevas tecnologías, de monolitos a servicios y de datos entre motores (ETL)— sin afectar la continuidad operativa. Especializado además en la integración de dispositivos físicos aeroportuarios bajo estándares IATA (CUSS 1.x / 2.x y CUPPS) y en metodologías ágiles (Scrum Master certificado).",
       "Lidero equipos con un flujo AI-First e ingeniería agéntica: diseñé un framework agéntico propio que orquesta el ciclo completo de un proyecto conectado vía MCP con Jira, Confluence, Figma y repositorios, con Context Engineering (rules, skills y subagentes) y guardrails con validación humana, para maximizar velocidad de entrega, calidad y trazabilidad."
     ],
@@ -116,7 +116,7 @@
         "icon": "code",
         "group": "Lenguajes",
         "items": [
-          "Java (8/11/17)",
+          "Java (7 / 8 / 11 / 17 / 21 / 25)",
           "TypeScript",
           "JavaScript (ES6+)",
           "Python",
@@ -229,7 +229,7 @@
           "Diseñé y construí un framework agéntico propio que gestiona el ciclo de vida completo de un proyecto, conectado vía MCP con Jira, Confluence, Figma y repositorios: genera historias de usuario y documentación técnica, crea y ejecuta casos de prueba de forma automática y construye frontend a partir de las HDU y diseños en Figma, con guardrails y validación human-in-the-loop."
         ],
         "stack": [
-          "Java 17",
+          "Java 7 / 8 / 11 / 17 / 21 / 25",
           "Spring Boot",
           "Next.js 15",
           "TypeScript",
@@ -763,7 +763,7 @@
     "tagline": "I lead teams that ship mission-critical software with 100% agentic workflows.",
     "availability": "Open to new opportunities",
     "summary": [
-      "University-level Computer Technician (UTFSM) with 13+ years of experience in software development, technical leadership and team management for mission-critical industries (airlines and airports, telecommunications, healthcare and pension/finance). Polyglot profile with hands-on experience across a wide range of languages and frameworks, both backend —Java (Spring Boot), Node.js (NestJS, Express, Koa, Hono), Python, PHP (Laravel), .NET and PL/SQL— and frontend/mobile —Next.js, React, Angular, AngularJS and React Native/Expo—, on SQL/NoSQL databases and cloud environments (GCP, AWS and OpenShift).",
+      "University-level Computer Technician (UTFSM) with 13+ years of experience in software development, technical leadership and team management for mission-critical industries (airlines and airports, telecommunications, healthcare and pension/finance). Polyglot profile with hands-on experience across a wide range of languages and frameworks, both backend —Java 7 to 25 (Spring Boot), Node.js (NestJS, Express, Koa, Hono), Python, PHP (Laravel), .NET and PL/SQL— and frontend/mobile —Next.js, React, Angular, AngularJS and React Native/Expo—, on SQL/NoSQL databases and cloud environments (GCP, AWS and OpenShift).",
       "I have designed, maintained and evolved every kind of architecture: monolithic applications and legacy systems, microservices, micro-frontends and REST APIs, leading end-to-end migrations —from legacy platforms to new technologies, from monoliths to services, and data between engines (ETL)— without disrupting business continuity. Also specialized in integrating physical airport devices under IATA standards (CUSS 1.x / 2.x and CUPPS) and in agile methodologies (Certified Scrum Master).",
       "I lead teams with an AI-First, agentic engineering workflow: I designed my own agentic framework that orchestrates the full project lifecycle, connected via MCP to Jira, Confluence, Figma and code repositories, with Context Engineering (rules, skills and subagents) and human-in-the-loop guardrails, to maximize delivery speed, quality and traceability."
     ],
@@ -851,7 +851,7 @@
         "icon": "code",
         "group": "Languages",
         "items": [
-          "Java (8/11/17)",
+          "Java (7 / 8 / 11 / 17 / 21 / 25)",
           "TypeScript",
           "JavaScript (ES6+)",
           "Python",
@@ -964,7 +964,7 @@
           "Designed and built my own agentic framework that manages the full project lifecycle, connected via MCP to Jira, Confluence, Figma and repositories: it generates user stories and technical documentation, creates and automatically runs test cases, and builds frontend from user stories and Figma designs, with guardrails and human-in-the-loop validation."
         ],
         "stack": [
-          "Java 17",
+          "Java 7 / 8 / 11 / 17 / 21 / 25",
           "Spring Boot",
           "Next.js 15",
           "TypeScript",
