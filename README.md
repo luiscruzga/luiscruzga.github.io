@@ -15,7 +15,7 @@ Al editarlo se actualizan la web, el CV imprimible y el Word.
 | Colores / estilos de la web | `assets/css/style.css` (variables en `:root`) |
 | Lógica (buscador, terminal, efectos) | `assets/js/main.js` |
 | CV imprimible (PDF) | `cv/index.html` → abrir `/cv/?lang=es` y `Ctrl/⌘+P → Guardar como PDF` |
-| CV en Word | `python3 scripts/build_docx.py` (requiere `pip install python-docx`) |
+| CV en Word (solo local, no se publica) | `python3 scripts/build_docx.py` (requiere `pip install python-docx`) |
 
 ### Regenerar los PDF desde la terminal (macOS)
 

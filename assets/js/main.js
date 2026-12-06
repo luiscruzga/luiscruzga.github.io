@@ -134,7 +134,6 @@ function render() {
   $('#availability').textContent = D.availability;
   const L = lang.toUpperCase();
   $('#cvPdf').href = `cv/Luis_Cruz_CV_${L}.pdf`;
-  $('#cvDocx').href = `cv/Luis_Cruz_CV_${L}.docx`;
   const socials = `
     <a href="${M.github}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">${icon('github')}</a>
     <a href="${M.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">${icon('linkedin')}</a>
@@ -365,7 +364,6 @@ function buildIndex() {
   const M = DATA.meta, es = lang === 'es';
   const actions = [
     { icon: 'download', title: es ? 'Descargar CV (PDF)' : 'Download CV (PDF)', sub: `Luis_Cruz_CV_${lang.toUpperCase()}.pdf`, run: () => $('#cvPdf').click() },
-    { icon: 'download', title: es ? 'Descargar CV (Word)' : 'Download CV (Word)', sub: `Luis_Cruz_CV_${lang.toUpperCase()}.docx`, run: () => $('#cvDocx').click() },
     { icon: 'globe', title: es ? 'Switch to English' : 'Cambiar a Español', sub: 'ES / EN', run: () => setLang(es ? 'en' : 'es') },
     { icon: 'sun', title: es ? 'Cambiar tema claro / oscuro' : 'Toggle light / dark theme', sub: 'Theme', run: toggleTheme },
     { icon: 'terminal', title: es ? 'Abrir terminal' : 'Open terminal', sub: 'luis-cli', run: openTerminal },
@@ -521,7 +519,7 @@ const CMDS = {
   exp: () => CMDS.experience(),
   skills: () => D.skills.map((s) => `<span class="c">${esc(s.group)}</span>\n  ${s.items.slice(0, 8).map(esc).join(', ')}${s.items.length > 8 ? '…' : ''}`).join('\n'),
   projects: () => D.projects.map((p) => `<span class="c">${esc(p.name)}</span> — ${esc(p.desc)}`).join('\n'),
-  ls: () => 'about/  framework/  experience/  skills/  projects/  contact/  cv.pdf  cv.docx',
+  ls: () => 'about/  framework/  experience/  skills/  projects/  contact/  cv.pdf',
   contact: () => `✉  ${esc(DATA.meta.email)}\n in ${esc(DATA.meta.linkedin)}\n ⌥ ${esc(DATA.meta.github)}`,
   cv: () => { $('#cvPdf').click(); return '⬇ downloading…'; },
   lang: () => { setLang(lang === 'es' ? 'en' : 'es'); return `lang → ${lang}`; },
