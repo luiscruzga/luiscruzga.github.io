@@ -327,6 +327,11 @@ body::before {
 .project .stars[hidden] { display: none; }
 .project .stars svg { width: 14px; height: 14px; fill: #fbbf24; stroke: none; }
 .project .tags { display: flex; flex-wrap: wrap; gap: 6px 12px; font: 12px var(--mono); color: var(--dim); }
+.project.hide { display: none; }
+#projects:not(.expanded):not(.filtered) .project.extra { display: none; }
+#projects.filtered .more-wrap { display: none; }
+.more-wrap { display: flex; justify-content: center; margin-top: 24px; }
+.skill-tab small { font: 600 11px var(--mono); opacity: .7; margin-left: 2px; }
 .gh-activity { margin-top: 24px; padding: 24px; overflow-x: auto; }
 .gh-activity h3 { margin: 0 0 14px; font-size: 14px; color: var(--muted); font-weight: 500; }
 .gh-activity img { min-width: 680px; width: 100%; }

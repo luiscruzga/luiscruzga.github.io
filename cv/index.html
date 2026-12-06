@@ -7,65 +7,113 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
      CV imprimible. Edita los textos en /data/cv.json
      Abre /cv/?lang=es o /cv/?lang=en y usa Ctrl/⌘+P → Guardar como PDF
+     (márgenes: ninguno · activar "gráficos de fondo")
      ========================================================= */
   :root {
-    --ink: #0f172a;
-    --muted: #475569;
-    --accent: #1d4ed8;
-    --accent-soft: #e0e7ff;
-    --line: #e2e8f0;
+    --ink: #0f172a; --muted: #475569; --dim: #64748b; --line: #e2e8f0;
+    --navy: #0b1437; --navy-2: #1e1b4b;
+    --a1: #4f46e5; --a2: #0891b2; --a3: #7c3aed;
+    --soft: #eef2ff; --soft-2: #ecfeff;
+    --grad: linear-gradient(120deg, var(--a1), var(--a3) 50%, var(--a2));
   }
-  @page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+  @page { size: A4; margin: 12mm 0 12mm 0; }
+  @page :first { margin-top: 0; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body {
-    margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif;
-    color: var(--ink); font-size: 10pt; line-height: 1.45; background: #f1f5f9;
+  body { margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.45; background: #e2e8f0; }
+  .page { width: 210mm; margin: 24px auto; background: #fff; box-shadow: 0 10px 40px rgba(15,23,42,.15); overflow: hidden; }
+  @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; width: auto; } .toolbar { display: none !important; } }
+
+  /* ---------- Header ---------- */
+  header {
+    position: relative; color: #fff; padding: 11mm 14mm 9mm; display: grid; grid-template-columns: 34mm 1fr; gap: 8mm; align-items: center;
+    background: radial-gradient(60% 120% at 100% 0%, rgba(8,145,178,.45), transparent 60%),
+                radial-gradient(50% 120% at 30% 120%, rgba(124,58,237,.45), transparent 60%),
+                linear-gradient(120deg, var(--navy), var(--navy-2));
   }
-  .page { max-width: 210mm; margin: 24px auto; background: #fff; padding: 14mm 15mm; box-shadow: 0 10px 40px rgba(15,23,42,.12); }
-  @media print { body { background: #fff; } .page { margin: 0; padding: 0; box-shadow: none; max-width: none; } .toolbar { display: none !important; } }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.6mm; background: var(--grad); }
+  .photo { width: 34mm; height: 34mm; border-radius: 50%; padding: 1.1mm; background: conic-gradient(from 200deg, #818cf8, #22d3ee, #a78bfa, #818cf8); }
+  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 1mm solid var(--navy); }
+  h1 { font-size: 23pt; font-weight: 900; letter-spacing: -.02em; margin: 0; line-height: 1.05; }
+  .role { font-size: 11.5pt; font-weight: 700; margin: 3px 0 2px; color: #a5f3fc; }
+  .headline { font-size: 8.4pt; color: #c7d2fe; margin: 0 0 9px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+  .contact a, .contact span {
+    display: inline-flex; align-items: center; gap: 5px; color: #e0e7ff; text-decoration: none; font-size: 8.2pt;
+    background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); padding: 2.5px 8px; border-radius: 99px;
+  }
+  .contact svg { width: 10px; height: 10px; stroke: #67e8f9; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-  header { border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-bottom: 12px; }
-  h1 { font-size: 22pt; font-weight: 800; letter-spacing: -.02em; margin: 0 0 4px; text-transform: uppercase; }
-  .headline { font-weight: 600; font-size: 10pt; color: var(--ink); margin: 0 0 6px; }
-  .contact { color: var(--muted); font-size: 9pt; display: flex; flex-wrap: wrap; gap: 2px 0; }
-  .contact span:not(:last-child)::after { content: "|"; margin: 0 7px; color: #94a3b8; }
-  .contact a { color: var(--accent); text-decoration: none; }
-
+  /* ---------- Body ---------- */
+  .body { padding: 6mm 14mm 4mm; }
   h2 {
-    font-size: 11pt; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: .04em;
-    margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--line); break-after: avoid;
+    display: flex; align-items: center; gap: 8px; font-size: 10.5pt; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: .06em;
+    margin: 13px 0 7px; break-after: avoid;
   }
+  h2 .ic { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; background: var(--grad); flex: none; }
+  h2 .ic svg { width: 11px; height: 11px; stroke: #fff; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  h2::after { content: ""; flex: 1; height: 1.5px; background: linear-gradient(90deg, #c7d2fe, transparent); }
   p { margin: 0 0 6px; }
-  ul { margin: 0; padding-left: 16px; }
-  li { margin: 0 0 3px; }
-  li::marker { color: var(--accent); }
+  .summary p { color: #1e293b; }
+  .summary b { color: var(--a1); font-weight: 700; }
 
-  .skills li b { font-weight: 700; }
-  .job { margin-bottom: 9px; }
-  .job-head, .job-sub { break-after: avoid; }
-  li { break-inside: avoid; }
-  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  .job-role { font-weight: 700; font-size: 10.5pt; }
-  .job-date { color: var(--muted); font-size: 9pt; white-space: nowrap; font-weight: 500; }
-  .job-sub { font-style: italic; color: var(--muted); margin-bottom: 3px; font-size: 9.5pt; }
-  .job-sub b { font-style: normal; color: var(--ink); font-weight: 600; }
-  .stack { font-style: italic; color: var(--muted); font-size: 9pt; }
-  .stack b { font-style: normal; color: var(--ink); }
-  .tag { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 0 6px; font-size: 8pt; font-weight: 700; margin-left: 6px; vertical-align: 1px; }
-  .projects { columns: 2; column-gap: 18px; }
-  .projects li { break-inside: avoid; }
+  /* skills */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .sk { border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px 7px; break-inside: avoid; background: linear-gradient(180deg, #fafbff, #fff); }
+  .sk.wide { grid-column: 1 / -1; }
+  .sk h3 { margin: 0 0 4px; font-size: 8.6pt; font-weight: 800; color: var(--a1); text-transform: uppercase; letter-spacing: .04em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 3px; }
+  .chip { font-size: 7.7pt; font-weight: 500; padding: 1px 6px; border-radius: 5px; background: var(--soft); color: #312e81; border: 1px solid #e0e7ff; }
+  .sk:nth-child(3n+2) .chip { background: var(--soft-2); color: #155e75; border-color: #cffafe; }
+  .sk:nth-child(3n+3) .chip { background: #f5f3ff; color: #5b21b6; border-color: #ede9fe; }
+
+  /* experience timeline */
+  .tl { position: relative; padding-left: 20px; }
+  .tl::before { content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--a1), var(--a3), var(--a2)); border-radius: 2px; }
+  .job { position: relative; margin-bottom: 9px; }
+  .job::before { content: ""; position: absolute; left: -20px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2.5px solid var(--a1); }
+  .job.current::before { border-color: #10b981; box-shadow: 0 0 0 3px #d1fae5; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; break-after: avoid; }
+  .job-role { font-weight: 800; font-size: 10.3pt; color: var(--navy); }
+  .date { font: 500 7.8pt "JetBrains Mono", monospace; color: var(--a1); background: var(--soft); padding: 1.5px 7px; border-radius: 99px; white-space: nowrap; }
+  .job.current .date { color: #047857; background: #d1fae5; }
+  .job-sub { color: var(--muted); margin: 1px 0 3px; font-size: 8.8pt; break-after: avoid; }
+  .job-sub b { color: var(--a2); font-weight: 700; }
+  .job-sub i { font-style: normal; color: var(--dim); }
+  ul { margin: 0; padding-left: 13px; }
+  li { margin: 0 0 2.5px; break-inside: avoid; }
+  li::marker { color: var(--a3); }
+  .stack { margin-top: 4px; }
+  .stack .chip { font-size: 7.3pt; background: #f8fafc; color: var(--muted); border-color: var(--line); }
+
+  /* bottom grid */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; break-inside: avoid; }
+  .card h3 { margin: 0 0 5px; font-size: 8.6pt; font-weight: 800; color: var(--a1); text-transform: uppercase; letter-spacing: .04em; }
+  .card .item { margin-bottom: 5px; }
+  .card .item b { display: block; font-size: 9pt; }
+  .card .item span { color: var(--muted); font-size: 8.4pt; }
+  .lang-row { display: flex; justify-content: space-between; gap: 8px; font-size: 8.8pt; }
+  .lang-row span { color: var(--muted); font-size: 8pt; text-align: right; }
+  .bar { height: 4px; background: #eef2f7; border-radius: 4px; margin: 3px 0 7px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--grad); border-radius: 4px; }
+
+  /* projects */
+  .pgroup { margin-bottom: 6px; break-inside: avoid; }
+  .pgroup h3 { margin: 0 0 3px; font-size: 8.4pt; font-weight: 800; color: var(--a2); text-transform: uppercase; letter-spacing: .05em; }
+  .plist { columns: 2; column-gap: 14px; font-size: 8.3pt; line-height: 1.38; }
+  .plist div { break-inside: avoid; margin-bottom: 2.5px; color: var(--muted); }
+  .plist b { color: var(--ink); }
+  .foot { text-align: center; color: var(--dim); font-size: 7.6pt; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .foot a { color: var(--a1); text-decoration: none; }
 
   .toolbar { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; z-index: 10; }
-  .toolbar a, .toolbar button {
-    font: 600 13px Inter, sans-serif; background: var(--ink); color: #fff; border: 0; border-radius: 8px;
-    padding: 9px 14px; cursor: pointer; text-decoration: none;
-  }
+  .toolbar a, .toolbar button { font: 600 13px Inter, sans-serif; background: var(--navy); color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; text-decoration: none; }
   .toolbar a.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
 </style>
 </head>
@@ -88,62 +136,95 @@
   const data = await fetch('../data/cv.json').then(r => r.json());
   const m = data.meta, d = data[lang];
   const L = lang === 'es'
-    ? { profile: 'Perfil profesional', skills: 'Competencias técnicas y AI Engineering', exp: 'Experiencia profesional', edu: 'Formación, certificaciones e idiomas', oss: 'Open source y proyectos personales', degree: 'Formación', certs: 'Certificaciones', langs: 'Idiomas', soft: 'Competencias clave', present: 'Presente', client: 'Cliente', stack: 'Stack', months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'] }
-    : { profile: 'Professional profile', skills: 'Technical skills & AI Engineering', exp: 'Professional experience', edu: 'Education, certifications & languages', oss: 'Open source & side projects', degree: 'Education', certs: 'Certifications', langs: 'Languages', soft: 'Key skills', present: 'Present', client: 'Client', stack: 'Stack', months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] };
+    ? { profile: 'Perfil profesional', skills: 'Competencias técnicas', exp: 'Experiencia profesional', edu: 'Formación y certificaciones', langs: 'Idiomas', soft: 'Competencias clave', oss: 'Open source y proyectos personales', present: 'Presente', client: 'Cliente', current: 'Actual', months: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'], more: 'Versión interactiva con buscador en' }
+    : { profile: 'Professional profile', skills: 'Technical skills', exp: 'Professional experience', edu: 'Education & certifications', langs: 'Languages', soft: 'Key skills', oss: 'Open source & side projects', present: 'Present', client: 'Client', current: 'Current', months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], more: 'Interactive, searchable version at' };
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = ym => { if (!ym) return L.present; const [y, mo] = ym.split('-'); return mo ? `${L.months[+mo - 1]} ${y}` : y; };
+  const I = {
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+    phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+    in: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+    gh: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.3-.3-2.5-1-3.5.3-1.1.3-2.4 0-3.5 0 0-1 0-3 1.5-2.6-.5-5.4-.5-8 0C6 2 5 2 5 2c-.3 1.1-.3 2.4 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1.1-.8 1.7-.2.6-.2 1.2-.2 1.8v4"/><path d="M9 18c-4.5 2-5-2-7-2"/>',
+    web: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+    brief: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+    grad: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+  };
+  const svg = n => `<svg viewBox="0 0 24 24">${I[n]}</svg>`;
+  const h2 = (ic, t) => `<h2><span class="ic">${svg(ic)}</span>${esc(t)}</h2>`;
+  const KEY = lang === 'es'
+    ? ['más de 13 años', 'industrias críticas', 'Perfil políglota', 'aplicaciones monolíticas y sistemas legados', 'microservicios, micro-frontends', 'migraciones end-to-end', 'IATA', 'framework agéntico propio', 'AI-First']
+    : ['13+ years', 'mission-critical industries', 'Polyglot profile', 'monolithic applications and legacy systems', 'microservices, micro-frontends', 'end-to-end migrations', 'IATA', 'my own agentic framework', 'AI-First'];
+  const bold = t => { let h = esc(t); KEY.forEach(k => { h = h.replace(esc(k), `<b>${esc(k)}</b>`); }); return h; };
+  const groups = {};
+  d.projects.forEach(p => (groups[p.cat] ||= []).push(p));
 
   document.title = `CV · ${m.name}`;
   document.getElementById('cv').innerHTML = `
     <header>
-      <h1>${esc(m.name)}</h1>
-      <p class="headline">${esc(d.headline)}</p>
-      <div class="contact">
-        <span>${esc(m.location)}</span>
-        <span>${esc(m.phone)}</span>
-        <span><a href="mailto:${m.email}">${esc(m.email)}</a></span>
-        <span>LinkedIn: <a href="${m.linkedin}">${esc(m.linkedinLabel)}</a></span>
-        <span>GitHub: <a href="${m.github}">${esc(m.githubUser)}</a></span>
-        <span>Web: <a href="${m.website}">${esc(m.website.replace('https://', ''))}</a></span>
+      <div class="photo"><img src="../${m.photoPrint}" alt="${esc(m.name)}"></div>
+      <div>
+        <h1>${esc(m.name)}</h1>
+        <div class="role">${esc(d.title)}</div>
+        <p class="headline">${esc(d.headline.split('|').slice(2).join(' · ').replace(/\s+·\s+/g, ' · ').trim())}</p>
+        <div class="contact">
+          <span>${svg('pin')}${esc(m.location)}</span>
+          <span>${svg('phone')}${esc(m.phone)}</span>
+          <a href="mailto:${m.email}">${svg('mail')}${esc(m.email)}</a>
+          <a href="${m.linkedin}">${svg('in')}${esc(m.linkedinLabel)}</a>
+          <a href="${m.github}">${svg('gh')}github.com/${esc(m.githubUser)}</a>
+          <a href="${m.website}">${svg('web')}${esc(m.website.replace('https://', ''))}</a>
+        </div>
       </div>
     </header>
 
-    <h2>${L.profile}</h2>
-    ${d.summary.map(p => `<p>${esc(p)}</p>`).join('')}
+    <div class="body">
+      ${h2('user', L.profile)}
+      <div class="summary">${d.summary.map(p => `<p>${bold(p)}</p>`).join('')}</div>
 
-    <h2>${L.skills}</h2>
-    <ul class="skills">
-      ${d.skills.map(s => `<li><b>${esc(s.group)}:</b> ${s.items.map(esc).join(', ')}.</li>`).join('')}
-    </ul>
+      ${h2('code', L.skills)}
+      <div class="skills">
+        ${d.skills.map((s, i) => `<div class="sk ${i === 0 ? 'wide' : ''}"><h3>${esc(s.group)}</h3><div class="chips">${s.items.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>`).join('')}
+      </div>
 
-    <h2>${L.exp}</h2>
-    ${d.experience.map(j => `
-      <div class="job">
-        <div class="job-head">
-          <div class="job-role">${esc(j.role)}${j.current ? `<span class="tag">${lang === 'es' ? 'ACTUAL' : 'CURRENT'}</span>` : ''}</div>
-          <div class="job-date">${fmt(j.start)} – ${fmt(j.end)}</div>
+      ${h2('brief', L.exp)}
+      <div class="tl">
+      ${d.experience.map(j => `
+        <div class="job ${j.current ? 'current' : ''}">
+          <div class="job-head"><div class="job-role">${esc(j.role)}</div><div class="date">${fmt(j.start)} – ${j.current ? L.current : fmt(j.end)}</div></div>
+          <div class="job-sub"><b>${esc(j.company)}</b> · ${L.client}: ${esc(j.client)} <i>· ${esc(j.location)}</i></div>
+          <ul>${j.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+          ${j.stack.length ? `<div class="chips stack">${j.stack.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
+        </div>`).join('')}
+      </div>
+
+      ${h2('grad', L.edu)}
+      <div class="two">
+        <div class="card">
+          ${d.education.map(e => `<div class="item"><b>${esc(e.degree)}</b><span>${esc(e.school)} · ${e.start} – ${e.end}</span></div>`).join('')}
+          ${d.certifications.map(c => `<div class="item"><b>🏅 ${esc(c)}</b></div>`).join('')}
+          <div class="item"><span><b style="display:inline">${L.soft}:</b> ${esc(d.softSkills)}</span></div>
         </div>
-        <div class="job-sub"><b>${esc(j.company)}</b> | ${L.client}: ${esc(j.client)} | ${esc(j.location)}</div>
-        <ul>
-          ${j.bullets.map(b => `<li>${esc(b)}</li>`).join('')}
-          ${j.stack.length ? `<li class="stack"><b>${L.stack}:</b> ${j.stack.map(esc).join(', ')}.</li>` : ''}
-        </ul>
-      </div>`).join('')}
+        <div class="card">
+          <h3>${L.langs}</h3>
+          ${d.languages.map(l => `<div class="lang-row"><b>${esc(l.name)}</b><span>${esc(l.level)}</span></div><div class="bar"><i style="width:${l.pct}%"></i></div>`).join('')}
+        </div>
+      </div>
 
-    <h2>${L.edu}</h2>
-    <ul>
-      ${d.education.map(e => `<li><b>${esc(e.degree)}</b> – <i>${esc(e.school)}, ${esc(e.location)}</i> | ${e.start} – ${e.end}</li>`).join('')}
-      <li><b>${L.certs}:</b> ${d.certifications.map(esc).join(' | ')}</li>
-      <li><b>${L.langs}:</b> ${d.languages.map(l => `${esc(l.name)} (${esc(l.level)})`).join(' | ')}</li>
-      <li><b>${L.soft}:</b> ${esc(d.softSkills)}</li>
-    </ul>
+      ${h2('bolt', L.oss)}
+      ${Object.entries(groups).map(([k, ps]) => `
+        <div class="pgroup"><h3>${esc(d.projectCats[k])}</h3>
+          <div class="plist">${ps.map(p => `<div><b>${esc(p.name)}</b> — ${esc(p.desc)}</div>`).join('')}</div>
+        </div>`).join('')}
 
-    <h2>${L.oss}</h2>
-    <ul class="projects">
-      ${d.projects.map(p => `<li><b>${esc(p.name)}</b> – ${esc(p.desc)}</li>`).join('')}
-    </ul>
+      <div class="foot">${L.more} <a href="${m.website}">${esc(m.website.replace('https://', ''))}</a> · github.com/${esc(m.githubUser)}</div>
+    </div>
   `;
+  await Promise.all([...document.images].map(img => img.complete ? 0 : new Promise(r => { img.onload = img.onerror = r; })));
   document.body.dataset.ready = '1';
 })();
 </script>

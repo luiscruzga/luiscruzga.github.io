@@ -39,6 +39,9 @@ const P = {
   pen: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
   check: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+  bot: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4H8M2 14h2M20 14h2M9 13v2M15 13v2"/>',
   rocket: '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
 };
 const icon = (n, cls = '') => `<svg viewBox="0 0 24 24" class="${cls}">${P[n] || P.hash}</svg>`;
@@ -98,8 +101,8 @@ const careerYears = () => Math.floor((Date.now() - new Date(DATA.meta.careerStar
 
 /* ---------- Highlight key phrases in summary ---------- */
 const KEY = {
-  es: ['más de 13 años', 'hasta 13 personas', 'industrias críticas', 'IATA', 'CUSS 1.x / 2.x', 'CUPPS', 'framework agéntico propio', 'AI-First', 'MCP', 'Scrum Master certificado'],
-  en: ['13+ years', 'up to 13 people', 'mission-critical industries', 'IATA', 'CUSS 1.x / 2.x', 'CUPPS', 'my own agentic framework', 'AI-First', 'MCP', 'Certified Scrum Master'],
+  es: ['más de 13 años', 'industrias críticas', 'Perfil políglota', 'aplicaciones monolíticas y sistemas legados', 'migraciones end-to-end', 'IATA', 'CUSS 1.x / 2.x', 'CUPPS', 'framework agéntico propio', 'AI-First', 'MCP', 'Scrum Master certificado'],
+  en: ['13+ years', 'mission-critical industries', 'Polyglot profile', 'monolithic applications and legacy systems', 'end-to-end migrations', 'IATA', 'CUSS 1.x / 2.x', 'CUPPS', 'my own agentic framework', 'AI-First', 'MCP', 'Certified Scrum Master'],
 };
 function markKeys(text) {
   let html = esc(text);
@@ -141,7 +144,7 @@ function render() {
 
   // stats
   $('#stats').innerHTML = D.stats.map((s, i) => {
-    const v = s.auto === 'years' ? careerYears() : s.value;
+    const v = s.auto === 'years' ? careerYears() : s.auto === 'repos' ? D.projects.length : s.value;
     return `<div class="stat reveal" style="--d:${i * 0.08}s"><b data-count="${v}" data-suffix="${s.suffix}">0${s.suffix}</b><span>${esc(s.label)}</span></div>`;
   }).join('');
 
@@ -202,12 +205,17 @@ function render() {
     D.languages.map((l) => `<div class="lang"><div class="lang-head"><b>${esc(l.name)}</b><span>${esc(l.level)}</span></div><div class="bar"><i style="--w:${l.pct}%"></i></div></div>`).join('');
 
   // projects
+  const CAT_ICON = { apps: 'smartphone', ai: 'sparkles', auto: 'bot', other: 'folder' };
+  $('#projectTabs').innerHTML = Object.entries(D.projectCats).map(([k, v]) => {
+    const n = k === 'all' ? D.projects.length : D.projects.filter((p) => p.cat === k).length;
+    return `<button class="skill-tab" role="tab" aria-selected="${k === 'all'}" data-ptab="${k}">${k === 'all' ? '' : icon(CAT_ICON[k])}${esc(v)} <small>${n}</small></button>`;
+  }).join('');
   $('#projectGrid').innerHTML = D.projects.map((p, i) => {
     const repo = p.repo ? `${M.github}/${p.repo}` : null;
     return `
-    <article class="project glass reveal spotlight tilt" id="proj-${i}" style="--d:${(i % 3) * 0.08}s">
+    <article class="project glass reveal spotlight tilt ${i >= 9 ? 'extra' : ''}" id="proj-${i}" data-cat="${p.cat}" style="--d:${(i % 3) * 0.08}s">
       <div class="project-top">
-        <span class="folder">${icon('folder')}</span>
+        <span class="folder">${icon(CAT_ICON[p.cat] || 'folder')}</span>
         <div class="project-links">
           ${p.repo ? `<span class="stars" data-repo="${esc(p.repo)}" hidden>${icon('star')}<span></span></span>` : ''}
           ${repo ? `<a href="${repo}" target="_blank" rel="noopener" aria-label="${esc(D.ui.viewRepo)}" title="${esc(D.ui.viewRepo)}">${icon('github')}</a>` : ''}
@@ -219,6 +227,8 @@ function render() {
       <div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
     </article>`;
   }).join('');
+  $('#moreProjects').textContent = D.ui.showMore;
+  $('#projects').classList.remove('expanded');
   $('#ghChart').src = `https://ghchart.rshah.org/6366f1/${M.githubUser}`;
 
   // contact & footer
@@ -296,6 +306,8 @@ function bindDynamic() {
   });
   // chips → search
   $$('[data-q]').forEach((chip) => chip.addEventListener('click', (e) => { e.stopPropagation(); openPalette(chip.dataset.q); }));
+  // project tabs
+  $$('[data-ptab]').forEach((tab) => tab.addEventListener('click', () => selectProjectTab(tab.dataset.ptab)));
   // skill tabs
   $$('.skill-tab').forEach((tab) => tab.addEventListener('click', () => selectSkillTab(tab.dataset.tab)));
   // spotlight
@@ -315,6 +327,11 @@ function bindDynamic() {
       el.addEventListener('pointerleave', () => { el.style.transform = ''; });
     });
   }
+}
+function selectProjectTab(id) {
+  $$('[data-ptab]').forEach((t) => t.setAttribute('aria-selected', t.dataset.ptab === id));
+  $$('.project').forEach((c) => { c.classList.toggle('hide', id !== 'all' && c.dataset.cat !== id); c.classList.add('in'); });
+  $('#projects').classList.toggle('filtered', id !== 'all');
 }
 function selectSkillTab(id) {
   $$('.skill-tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === id));
@@ -465,6 +482,7 @@ function choose(it) {
   const el = document.getElementById(it.target);
   if (!el) return;
   if (it.tab) selectSkillTab(it.tab);
+  if (el.classList.contains('project')) { selectProjectTab('all'); $('#projects').classList.add('expanded'); $('#moreProjects').textContent = D.ui.showLess; }
   if (it.open) el.classList.add('open');
   el.classList.add('in');
   el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
@@ -596,6 +614,12 @@ function bindGlobal() {
   $('#menuBtn').addEventListener('click', () => $('#navLinks').classList.toggle('open'));
   $('#navLinks').addEventListener('click', (e) => { if (e.target.closest('a')) $('#navLinks').classList.remove('open'); });
   $('#copyBtn').addEventListener('click', copyEmail);
+  $('#moreProjects').addEventListener('click', () => {
+    const s = $('#projects'), on = s.classList.toggle('expanded');
+    $$('.project.extra').forEach((c) => c.classList.add('in'));
+    $('#moreProjects').textContent = on ? D.ui.showLess : D.ui.showMore;
+    if (!on) s.scrollIntoView({ behavior: 'smooth' });
+  });
   $('#paletteInput').addEventListener('input', renderPalette);
   $('#paletteResults').addEventListener('click', (e) => { const li = e.target.closest('.palette-item'); if (li) choose(palList[+li.dataset.i]); });
   $('#paletteResults').addEventListener('pointermove', (e) => { const li = e.target.closest('.palette-item'); if (li && +li.dataset.i !== palSel) movePal(+li.dataset.i - palSel); });
